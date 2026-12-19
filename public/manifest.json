@@ -1,0 +1,47 @@
+{
+  "name": "SME Credit Locker",
+  "short_name": "CreditLocker",
+  "description": "Zero-PII Business Credit Vault, Reverse Loan Auction, AI Vault and NPA Shield for Indian MSMEs.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#059669",
+  "background_color": "#F8F9FB",
+  "lang": "en-IN",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Credit Overview",
+      "short_name": "Overview",
+      "url": "/?tab=overview",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Credit Passport QR",
+      "short_name": "Passport",
+      "url": "/?tab=passport",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Reverse Loan Auction",
+      "short_name": "Auction",
+      "url": "/?tab=auction",
+      "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

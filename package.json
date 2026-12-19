@@ -1,0 +1,32 @@
+{
+  "name": "sme-credit-locker",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "SME Credit Locker by BOM Protocol (sme.bom.ae) — AI-powered Business Credit Vault, Offline Collateral Locker, Stock & Drawing Power Builder, 4-role BRE Pack, AA Reconciler, Consent Data Room and CA/Tax Copilot for Indian SMEs.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "@types/qrcode": "^1.5.6",
+    "lucide-react": "^0.468.0",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.5"
+  }
+}
