@@ -31,6 +31,10 @@ export function ConfigErrorScreen({ isVerifyRoute = false }: { isVerifyRoute?: b
         <div className="space-y-4 p-6">
           <div className="rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-[12px] font-semibold leading-relaxed text-amber-950">
             {SUPABASE_CONFIG_MESSAGE}
+            <span className="mt-1 block text-[11px] font-medium text-amber-900/90">
+              Hosting note: <span className="font-mono">SUPABASE_URL</span> and <span className="font-mono">SUPABASE_ANON_KEY</span> (without the{' '}
+              <span className="font-mono">VITE_</span> prefix) are also accepted at build time — but never use a service-role / secret key in the browser.
+            </span>
           </div>
 
           <div>
