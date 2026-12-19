@@ -1,6 +1,23 @@
 import { createClient } from '@supabase/supabase-js';
 
-const rawUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim();
+/**
+ * Accept the project URL with or without a trailing slash or a pasted `/rest/v1/` suffix.
+ * Supabase-js expects the bare project origin (https://<ref>.supabase.co).
+ */
+function normalizeSupabaseUrl(value?: string): string {
+  const trimmed = (value ?? '').trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+    const path = parsed.pathname.replace(/\/+$/, '').replace(/\/rest\/v1$/i, '').replace(/\/+$/, '');
+    return `${parsed.origin}${path === '/' ? '' : path}`;
+  } catch {
+    return '';
+  }
+}
+
+const rawUrl = normalizeSupabaseUrl(import.meta.env.VITE_SUPABASE_URL as string | undefined);
 const rawKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim();
 
 /**

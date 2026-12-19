@@ -41,7 +41,10 @@ export function ConfigErrorScreen({ isVerifyRoute = false }: { isVerifyRoute?: b
                   <KeyRound className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                   VITE_SUPABASE_URL
                 </p>
-                <p className="mt-1 text-[10.5px] leading-relaxed text-slate-500">Project URL from Supabase → Project Settings → API.</p>
+                <p className="mt-1 text-[10.5px] leading-relaxed text-slate-500">
+                  Project URL from Supabase → Project Settings → API, e.g. <span className="font-mono">https://&lt;ref&gt;.supabase.co</span> (no{' '}
+                  <span className="font-mono">/rest/v1/</span> suffix needed — it is stripped automatically).
+                </p>
               </div>
               <div className="rounded-xl border border-[#E2E8F0] bg-slate-50/70 px-3.5 py-3">
                 <p className="flex items-center gap-1.5 font-mono text-[12px] font-extrabold text-[#0F172A]">
