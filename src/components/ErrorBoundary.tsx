@@ -7,6 +7,7 @@ interface ErrorBoundaryProps {
 
 interface ErrorBoundaryState {
   hasError: boolean;
+  errorMessage: string;
 }
 
 /**
@@ -14,10 +15,10 @@ interface ErrorBoundaryState {
  * error occurs. Offers a reload or clearing local browser settings (Fireworks key).
  */
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
-  state: ErrorBoundaryState = { hasError: false };
+  state: ErrorBoundaryState = { hasError: false, errorMessage: '' };
 
-  static getDerivedStateFromError(): ErrorBoundaryState {
-    return { hasError: true };
+  static getDerivedStateFromError(error: unknown): ErrorBoundaryState {
+    return { hasError: true, errorMessage: error instanceof Error ? error.message : String(error ?? 'Unknown error') };
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
@@ -63,6 +64,12 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               Clear local settings &amp; reload
             </button>
           </div>
+          {this.state.errorMessage && (
+            <details className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-left">
+              <summary className="cursor-pointer text-[11px] font-extrabold text-slate-600">Technical details</summary>
+              <p className="mt-1.5 break-words font-mono text-[10.5px] leading-relaxed text-slate-600">{this.state.errorMessage}</p>
+            </details>
+          )}
           <p className="mt-4 text-[11px] text-slate-400">
             This clears saved browser settings (such as the Fireworks API key) only. Supabase lockers, documents and consents are not affected.
           </p>
