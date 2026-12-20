@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowRight,
   CheckCircle2,
   Languages,
   Loader2,
+  MessageSquare,
   Mic,
   MicOff,
   Sparkles,
@@ -12,13 +14,17 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { CORE_DOC_CATEGORIES } from '../data/catalog';
 import { callAnalyzeProxy, callFireworks } from '../lib/fireworks';
 import { formatLakhs, formatNumberIN } from '../lib/format';
+import { computeStockDP } from '../lib/stock';
 import {
+  VOICE_TAB_TARGETS,
   buildVoiceExtractionMessages,
   hasVoicePreviewUpdates,
   parseAiVoicePreview,
   parseVoiceVaultLocal,
+  type VoiceVaultContext,
   type VoiceVaultPreview,
 } from '../lib/voiceVault';
 import type { CashBridgeBuckets, StockCategory } from '../types';
@@ -69,9 +75,9 @@ function getSpeechRecognitionCtor(): SpeechRecognitionConstructor | null {
 }
 
 const CONTEXT_HINT: Record<'overview' | 'stock-dp' | 'reconciler', string> = {
-  overview: 'Speak or type any business update — stock, debtors, cash sales, assets or loan requirement.',
-  'stock-dp': 'Say “6 lakh raw material stock aaya” or “2 lakh finished goods” to update inventory instantly.',
-  reconciler: 'Say “45 hazaar cash book sales, 1.5 lakh udhaar debtors, 1 lakh UPI settlement” to update the bridge.',
+  overview: 'Ask a question (documents, loan limit, GST gap) or speak a business update — stock, debtors, cash sales, assets or loan requirement.',
+  'stock-dp': 'Ask how to lift Drawing Power, or say “6 lakh raw material stock aaya” / “2 lakh finished goods” to update inventory instantly.',
+  reconciler: 'Ask how to explain the GST–bank gap, or say “45 hazaar cash book sales, 1.5 lakh udhaar debtors, 1 lakh UPI settlement”.',
 };
 
 const CASH_BUCKET_LABELS: Record<keyof CashBridgeBuckets, string> = {
@@ -90,7 +96,7 @@ export function SpeakToVaultBar({
   context: 'overview' | 'stock-dp' | 'reconciler';
   variant?: 'bar' | 'floating';
 }) {
-  const { settings, applyVoiceVaultProposal, profile } = useApp();
+  const { settings, applyVoiceVaultProposal, profile, analytics, now, navigate } = useApp();
   const [open, setOpen] = useState(false);
   const [language, setLanguage] = useState<'en-IN' | 'hi-IN'>('hi-IN');
   const [transcript, setTranscript] = useState('');
@@ -104,6 +110,45 @@ export function SpeakToVaultBar({
   const [applying, setApplying] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const micSupported = useMemo(() => Boolean(getSpeechRecognitionCtor()), []);
+
+  // Concise live-locker context sent with every /api/analyze call so answers name this business's real gaps.
+  const lockerContext = useMemo<VoiceVaultContext>(() => {
+    const verifiedCategories = new Set(profile.docs.filter((doc) => doc.verified).map((doc) => doc.category));
+    const missingDocs = CORE_DOC_CATEGORIES.filter((category) => !verifiedCategories.has(category));
+    const verifiedCoreCount = CORE_DOC_CATEGORIES.filter((category) => verifiedCategories.has(category)).length;
+    const hasItr =
+      Boolean(profile.itrJson) ||
+      profile.docs.some((doc) => doc.verified && (doc.category === 'ITR Acknowledgement' || doc.category === 'ITR JSON'));
+    const hasGst =
+      Boolean(profile.gstJson) ||
+      profile.docs.some((doc) => doc.verified && (doc.category === 'GSTR-1' || doc.category === 'GSTR-3B')) ||
+      (analytics.metrics.gstTurnover > 0 && analytics.metrics.gstr1Turnover > 0);
+    const hasBankCsv = Boolean(profile.bankStatement);
+    const hasCaUdin =
+      Boolean(profile.caCertification) || profile.caBankCertificates.length > 0 || Boolean(profile.cma?.certified);
+    const govVerifiedDocs = profile.docs.filter((doc) => doc.govVerified).length;
+    const stockDP = computeStockDP(profile.stockStatement, now);
+    const wcProduct = analytics.exposure.products.find((product) => product.id === 'wc');
+    const eligibleWc = wcProduct && wcProduct.eligible > 0 ? wcProduct.eligible : analytics.exposure.total;
+    return {
+      entityType: profile.entityType,
+      readinessScore: analytics.score.total,
+      missingDocs,
+      verifiedDocsCount: verifiedCoreCount,
+      coreDocsCount: CORE_DOC_CATEGORIES.length,
+      hasItr,
+      hasGst,
+      hasBankCsv,
+      hasCaUdin,
+      govVerifiedDocs,
+      stockStatus: stockDP.staleness,
+      stockAgeDays: stockDP.statementAgeDays,
+      pendingQueries: profile.clarifications.filter((item) => item.status === 'open').length,
+      loanRequirementLakhs: profile.voiceLoanRequirementLakhs,
+      eligibleWcLimitLakhs: eligibleWc,
+      indicativeExposureLakhs: analytics.exposure.total,
+    };
+  }, [profile, analytics, now]);
 
   const stopListening = () => {
     try {
@@ -216,17 +261,17 @@ export function SpeakToVaultBar({
     setError(null);
     setPreview(null);
     setEngineLabel(null);
-    const messages = buildVoiceExtractionMessages(text);
+    const messages = buildVoiceExtractionMessages(text, lockerContext);
     try {
-      const result = await callAnalyzeProxy(messages, { maxTokens: 900, temperature: 0.1, timeoutMs: 35_000 });
-      const aiPreview = parseAiVoicePreview(result.content, text);
+      const result = await callAnalyzeProxy(messages, { maxTokens: 1200, temperature: 0.15, timeoutMs: 35_000 });
+      const aiPreview = parseAiVoicePreview(result.content, text, lockerContext);
       setPreview(aiPreview);
       setEngineLabel(`Fireworks Nexus AI via /api/analyze proxy${result.model ? ` · ${result.model}` : ''}`);
     } catch (proxyError) {
       if (settings.fireworksApiKey.trim()) {
         try {
-          const direct = await callFireworks(settings.fireworksApiKey, messages, { maxTokens: 900, temperature: 0.1, timeoutMs: 35_000 });
-          const aiPreview = parseAiVoicePreview(direct.content, text);
+          const direct = await callFireworks(settings.fireworksApiKey, messages, { maxTokens: 1200, temperature: 0.15, timeoutMs: 35_000 });
+          const aiPreview = parseAiVoicePreview(direct.content, text, lockerContext);
           setPreview(aiPreview);
           setEngineLabel(`Fireworks Nexus AI via saved browser key${direct.model ? ` · ${direct.model}` : ''}`);
           setBusy(false);
@@ -235,14 +280,14 @@ export function SpeakToVaultBar({
           // fall through to local parser
         }
       }
-      const local = parseVoiceVaultLocal(text);
+      const local = parseVoiceVaultLocal(text, lockerContext);
       local.notes.unshift(
         proxyError instanceof Error && /404|No server proxy|not available/i.test(proxyError.message)
-          ? 'Live /api/analyze is unavailable on local vite dev — used the smart local Hinglish regex parser instead.'
-          : 'Live /api/analyze was unreachable — used the smart local Hinglish regex parser instead.',
+          ? 'Live /api/analyze is unavailable on local vite dev — used the smart local Hinglish dual-mode fallback instead.'
+          : 'Live /api/analyze was unreachable — used the smart local Hinglish dual-mode fallback instead.',
       );
       setPreview(local);
-      setEngineLabel('Local Hinglish regex / NLP fallback');
+      setEngineLabel('Local Hinglish dual-mode fallback');
     } finally {
       setBusy(false);
     }
@@ -331,7 +376,7 @@ export function SpeakToVaultBar({
         open={open}
         onClose={closeModal}
         title="Speak to Vault — Bol-ke-Banao"
-        subtitle={`Natural Hindi / Hinglish / English updates for ${profile.shortName}. Extracted numbers are previewed before anything is saved to sme_lockers.vault_data.`}
+        subtitle={`Ask a question or speak a Hindi / Hinglish / English update for ${profile.shortName}. Fireworks Nexus answers from your live locker snapshot; extracted numbers are previewed before anything is saved to sme_lockers.vault_data.`}
         icon={<Mic className="h-5 w-5" aria-hidden="true" />}
         size="xl"
         hideClose={applying}
@@ -437,7 +482,7 @@ export function SpeakToVaultBar({
               value={transcript}
               onChange={(event) => setTranscript(event.target.value)}
               rows={3}
-              placeholder="e.g. Aaj 6 lakh ka raw material stock aaya, 1.5 lakh udhaar debtors hai, 45 hazaar cash book sales hai, aur 25 lakh CC loan chahiye"
+              placeholder={'Ask: "Which documents do I need to upload for a bank loan?" or "How do I increase my limit?"\nUpdate: "Aaj 6 lakh raw material stock aaya, 1.5 lakh udhaar debtors hai, 45 hazaar cash book sales hai, aur 25 lakh CC loan chahiye"'}
               className="w-full resize-y rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-sans text-[12px] leading-relaxed text-navy-950 placeholder:text-slate-400 focus:border-navy-500 focus:outline-none focus:ring-2 focus:ring-navy-500/15"
             />
           </label>
@@ -452,15 +497,67 @@ export function SpeakToVaultBar({
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="primary" onClick={() => void handleExtract()} disabled={busy || transcript.trim().length < 3}>
               {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Sparkles className="h-4 w-4" aria-hidden="true" />}
-              {busy ? 'Extracting vault updates…' : 'Extract Vault Updates'}
+              {busy ? 'Thinking with your live vault…' : 'Ask Copilot / Extract Updates'}
             </Button>
             <span className="text-[10.5px] leading-relaxed text-slate-500">
-              Sends the transcript to <span className="font-mono">/api/analyze</span> (Fireworks Nexus) with a smart local Hinglish regex fallback on local dev.
+              Sends your question or update plus a live locker snapshot (missing docs, readiness, entity type, verification) to{' '}
+              <span className="font-mono">/api/analyze</span> (Fireworks Nexus) with a local Hinglish dual-mode fallback.
             </span>
           </div>
 
-          {/* Preview & Apply */}
-          {preview && (
+          {/* AI Loan Copilot Answer (shown whenever the user asks a question — even with no vault updates) */}
+          {preview?.answer && (() => {
+            const target = preview.recommendedTab ? VOICE_TAB_TARGETS[preview.recommendedTab] : null;
+            return (
+              <div className="overflow-hidden rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/80 via-white to-emerald-50/60">
+                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-indigo-100 bg-white/75 px-4 py-3">
+                  <div className="flex items-start gap-2.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-emerald-300">
+                      <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-[12.5px] font-extrabold text-navy-950">AI Loan Copilot Answer</p>
+                      <p className="mt-0.5 text-[10.5px] font-medium text-slate-500">
+                        Grounded in your live locker · {engineLabel ?? (preview.source === 'ai' ? 'Fireworks Nexus' : 'Local fallback')}
+                      </p>
+                    </div>
+                  </div>
+                  <Badge tone={preview.source === 'ai' ? 'emerald' : 'amber'} dot>
+                    {preview.source === 'ai' ? 'AI answer' : 'Offline fallback'}
+                  </Badge>
+                </div>
+                <div className="space-y-3 p-4">
+                  <p className="whitespace-pre-line text-[12.5px] font-medium leading-relaxed text-navy-950">{preview.answer}</p>
+                  {!hasVoicePreviewUpdates(preview) && preview.notes.length > 0 && (
+                    <ul className="space-y-1 rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-[10.5px] leading-relaxed text-amber-900">
+                      {preview.notes.map((note) => (
+                        <li key={note}>• {note}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {target && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button
+                        variant="emerald"
+                        size="sm"
+                        onClick={() => {
+                          navigate(target.page);
+                          closeModal();
+                        }}
+                      >
+                        Go to {target.label}
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Button>
+                      <span className="text-[10.5px] font-medium text-slate-500">1-click jump to the tab that fixes this.</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* Preview & Apply (shown when structured vault updates are present, or when no answer was returned) */}
+          {preview && (hasVoicePreviewUpdates(preview) || !preview.answer) && (
             <div className="overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50/40">
               <div className="flex flex-wrap items-start justify-between gap-2 border-b border-emerald-100 bg-white/70 px-4 py-3">
                 <div className="flex items-start gap-2.5">
