@@ -154,15 +154,14 @@ export function Modal({
   bodyClassName,
 }: ModalProps) {
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !hideClose) onClose();
     };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    // Intentionally do NOT set document.body.style.overflow = 'hidden' — a stuck body lock
+    // can make the whole app unscrollable. The portal overlay traps interaction visually instead.
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open, onClose, hideClose]);
@@ -171,7 +170,7 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[80] flex items-end justify-center overflow-y-auto bg-navy-950/60 p-0 backdrop-blur-[3px] animate-fadeIn sm:items-center sm:p-6"
+      className="fixed inset-0 z-[80] flex items-end justify-center overflow-y-auto overscroll-contain bg-navy-950/60 p-0 backdrop-blur-[3px] animate-fadeIn sm:items-center sm:p-6"
       onMouseDown={(event) => {
         if (closeOnBackdrop && event.target === event.currentTarget) onClose();
       }}
@@ -205,7 +204,7 @@ export function Modal({
             </button>
           )}
         </div>
-        <div className={cn('flex-1 overflow-y-auto px-5 py-5 sm:px-6', bodyClassName)}>{children}</div>
+        <div className={cn('flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6', bodyClassName)}>{children}</div>
         {footer && (
           <div className="flex flex-col-reverse gap-2 border-t border-slate-200/80 bg-slate-50/70 px-5 py-4 sm:flex-row sm:justify-end sm:px-6">
             {footer}

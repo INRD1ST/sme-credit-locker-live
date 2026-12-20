@@ -90,11 +90,11 @@ function AppShell() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F8F9FB]">
+    <div className="min-h-screen overflow-x-clip bg-[#F8F9FB] md:flex">
       <Sidebar />
-      <div className="app-shell-wrap flex min-h-screen min-w-0 flex-col md:pl-[272px]">
+      <div className="app-shell-wrap flex min-h-screen min-w-0 flex-1 flex-col overflow-x-clip">
         <TopBar />
-        <main className="app-shell-main mx-auto w-full max-w-[1500px] flex-1 px-4 pb-24 pt-5 sm:px-6 md:pb-8 md:pt-6 lg:px-8">
+        <main className="app-shell-main mx-auto w-full min-w-0 max-w-[1500px] flex-1 overflow-x-clip px-4 pb-24 pt-5 sm:px-6 md:pb-8 md:pt-6 lg:px-8">
           {/* Institutional A4 dossier header — visible only when printing */}
           <div className="print-only print-dossier-header">
             <div>

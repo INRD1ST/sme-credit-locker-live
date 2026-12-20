@@ -15,10 +15,19 @@
     --crimson: #dc2626;
   }
 
+  /* Native document scrolling: never trap vertical scroll on html/body/#root. */
+  html,
+  body {
+    min-height: 100%;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    overflow-x: hidden;
   }
 
   body {
@@ -26,14 +35,12 @@
     font-feature-settings: 'cv11', 'ss01';
     font-variant-numeric: tabular-nums;
     min-width: 320px;
-    max-width: 100%;
-    overflow-x: hidden;
-    overscroll-behavior-y: none;
   }
 
   #root {
-    max-width: 100%;
-    overflow-x: hidden;
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
   }
 
   /* Sovereign Fintech rule: every figure, percentage, score, date, UDIN and hash is tabular. */

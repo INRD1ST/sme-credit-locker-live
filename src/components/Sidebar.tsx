@@ -296,7 +296,7 @@ export function Sidebar() {
       <aside
         aria-label="Primary navigation"
         className={cn(
-          'no-print fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col overflow-hidden bg-gradient-to-b from-[#081321] via-[#0C1B2E] to-[#0F2536] text-white shadow-2xl transition-transform duration-300 ease-out md:translate-x-0',
+          'no-print fixed inset-y-0 left-0 z-50 flex h-screen w-[272px] shrink-0 flex-col overflow-hidden bg-gradient-to-b from-[#081321] via-[#0C1B2E] to-[#0F2536] text-white shadow-2xl transition-transform duration-300 ease-out md:sticky md:top-0 md:bottom-auto md:h-screen md:max-h-screen md:translate-x-0 md:overflow-y-auto',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -372,7 +372,7 @@ export function Sidebar() {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-5 overflow-y-auto px-4 pb-3">
+        <nav className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 pb-3">
           {role === 'lender' && (
             <div className="rounded-xl border border-sky-400/15 bg-sky-400/[0.07] px-3 py-2.5">
               <p className="flex items-center gap-1.5 text-[11px] font-bold text-sky-200">

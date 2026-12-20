@@ -257,7 +257,7 @@ export function AuthScreen() {
       {/* ------------------------------------------------------------------ */}
       {/* Left showcase panel — dark obsidian / emerald gradient              */}
       {/* ------------------------------------------------------------------ */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#050B14] via-[#0A1A2C] to-[#043A31] px-5 pb-10 pt-6 text-white sm:px-8 lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-9 xl:px-16">
+      <section className="relative isolate overflow-x-clip bg-gradient-to-br from-[#050B14] via-[#0A1A2C] to-[#043A31] px-5 pb-10 pt-6 text-white sm:px-8 lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-9 xl:px-16">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl" aria-hidden="true" />

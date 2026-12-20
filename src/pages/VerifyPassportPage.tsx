@@ -215,7 +215,7 @@ export function VerifyPassportPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F4F6FA]">
+    <div className="min-h-screen overflow-x-clip bg-[#F8F9FB]">
       <header className="border-b border-slate-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <a href="/" className="flex items-center gap-3">
