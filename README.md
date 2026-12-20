@@ -2,7 +2,7 @@
 
 **AI-powered Business Credit Vault, Offline Collateral Locker, AI Stock & Drawing Power Builder, Account Aggregator Reconciler, Consent-Based Lender Data Room, Single-Screen ₹10L+ BRE Pack and CA/Tax Compliance Copilot for Indian SMEs and enterprises.**
 
-Built by **BOM Protocol · [sme.bom.ae](https://scl.bom.ae)**. A production-grade, fully client-side React application with a crisp Indian FinTech / Tier-1 banking aesthetic: deep navy, emerald verification badges, clean white cards and restrained borders.
+Built by **BOM Protocol · [scl.bom.ae](https://scl.bom.ae)**. A production-grade, fully client-side React application with a crisp Indian FinTech / Tier-1 banking aesthetic: deep navy, emerald verification badges, clean white cards and restrained borders.
 
 > **Production multi-user workspace (Supabase):** Email + password authentication, strict 4-role isolation (`sme`, `ca`, `bank`, `gov`) backed by PostgreSQL Row-Level Security, private document Storage (`credit-documents`) with 5-minute signed URLs, database-enforced lender consent, two-way locker messaging, a live published insurer marketplace and a tamper-proof hash-chained audit ledger (`mirror_chain_events`). Connector payloads (EntityLocker / GSTN / AA), CA UDINs and tax payments remain clearly labelled simulations. **IFSC, PIN and GSTIN checks are live** (with offline fallback).
 
