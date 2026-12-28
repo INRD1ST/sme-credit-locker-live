@@ -92,7 +92,7 @@ export function RegionStatusPill({
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
                 Live Production Rails — India
               </p>
-              <p className="mt-1 text-emerald-950/85">
+              <p className="mt-1 text-emerald-900">
                 Full statutory underwriting for Indian MSMEs: GSTIN, GSTR-1/3B, ITR JSON, Udyam, Bank CSV, RBI Nayak WC, CA UDIN &amp; Patta Registry.
               </p>
             </div>
@@ -102,7 +102,7 @@ export function RegionStatusPill({
                 <Globe className="h-3.5 w-3.5 shrink-0 text-violet-600" aria-hidden="true" />
                 Testable from Any Country
               </p>
-              <p className="mt-1 text-violet-950/85">
+              <p className="mt-1 text-violet-900">
                 International founders, lenders, and reviewers can create an account using sample IDs to test the full vault, AI copilot, SHA-256 proofs, and blind Reverse Loan Auction.
               </p>
             </div>
