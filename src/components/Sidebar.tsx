@@ -297,7 +297,7 @@ export function Sidebar() {
       <aside
         aria-label="Primary navigation"
         className={cn(
-          'no-print fixed inset-y-0 left-0 z-50 flex h-screen w-[272px] shrink-0 flex-col overflow-hidden bg-gradient-to-b from-[#070B14] via-[#0B1120] to-[#121028] text-white shadow-2xl transition-transform duration-300 ease-out md:sticky md:top-0 md:bottom-auto md:h-screen md:max-h-screen md:translate-x-0 md:overflow-y-auto',
+          'no-print fixed inset-y-0 left-0 z-50 flex h-screen w-[272px] shrink-0 flex-col overflow-hidden border-r border-emerald-500/20 bg-gradient-to-b from-[#060913] via-[#0a1122] to-[#0e0c26] text-white shadow-[8px_0_44px_-24px_rgba(0,240,255,0.45)] transition-transform duration-300 ease-out md:sticky md:top-0 md:bottom-auto md:h-screen md:max-h-screen md:translate-x-0 md:overflow-y-auto',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -335,7 +335,7 @@ export function Sidebar() {
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="rounded-lg p-2 text-navy-200 hover:bg-white/10 hover:text-white md:hidden"
+            className="rounded-none border border-white/10 p-2 text-navy-200 hover:border-emerald-400/40 hover:bg-white/10 hover:text-white md:hidden"
             aria-label="Close navigation"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -343,9 +343,9 @@ export function Sidebar() {
         </div>
 
         {/* Workspace / actor card */}
-        <div className="mx-4 mb-4 rounded-2xl border border-white/[0.08] bg-white/[0.055] p-3.5">
+        <div className="tech-corner-bracket relative mx-4 mb-4 rounded-none border border-emerald-500/25 bg-[#0b1220]/90 p-3.5 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-[12px] font-extrabold text-navy-950 shadow-sm">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-gradient-to-br from-emerald-400 to-emerald-600 text-[12px] font-extrabold text-navy-950 shadow-sm">
               {workspaceCard.avatar}
             </div>
             <div className="min-w-0 flex-1">
@@ -375,7 +375,7 @@ export function Sidebar() {
         {/* Navigation */}
         <nav className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 pb-3">
           {role === 'lender' && (
-            <div className="rounded-xl border border-sky-400/15 bg-sky-400/[0.07] px-3 py-2.5">
+            <div className="rounded-none border border-sky-400/20 border-l-2 border-l-sky-400 bg-sky-400/[0.07] px-3 py-2.5">
               <p className="flex items-center gap-1.5 text-[11px] font-bold text-sky-200">
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 Consent-gated BRE session
@@ -386,7 +386,7 @@ export function Sidebar() {
             </div>
           )}
           {role === 'ca' && (
-            <div className="rounded-xl border border-violet-400/15 bg-violet-400/[0.07] px-3 py-2.5">
+            <div className="rounded-none border border-violet-400/20 border-l-2 border-l-violet-400 bg-violet-400/[0.07] px-3 py-2.5">
               <p className="flex items-center gap-1.5 text-[11px] font-bold text-violet-200">
                 <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
                 CA review &amp; UDIN desk
@@ -397,7 +397,7 @@ export function Sidebar() {
             </div>
           )}
           {role === 'verifier' && (
-            <div className="rounded-xl border border-emerald-400/15 bg-emerald-400/[0.07] px-3 py-2.5">
+            <div className="rounded-none border border-emerald-400/20 border-l-2 border-l-emerald-400 bg-emerald-400/[0.07] px-3 py-2.5">
               <p className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-200">
                 <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 Registry attestation desk
@@ -484,7 +484,7 @@ export function Sidebar() {
             <button
               type="button"
               onClick={openExport}
-              className="mb-2.5 flex w-full items-center justify-between gap-2 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.09] px-3 py-2.5 text-left text-[12.5px] font-bold text-emerald-100 transition hover:border-emerald-400/40 hover:bg-emerald-400/[0.15]"
+              className="tech-corner-bracket relative mb-2.5 flex w-full items-center justify-between gap-2 rounded-none border border-emerald-400/30 bg-emerald-400/[0.09] px-3 py-2.5 text-left text-[12.5px] font-bold text-emerald-100 transition hover:border-emerald-400/50 hover:bg-emerald-400/[0.15] hover:shadow-[0_0_24px_-10px_rgba(0,255,157,0.65)]"
             >
               <span className="inline-flex items-center gap-2">
                 <Download className="h-4 w-4 text-emerald-300" aria-hidden="true" />
@@ -496,7 +496,7 @@ export function Sidebar() {
             <button
               type="button"
               onClick={openSettings}
-              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[12.5px] font-semibold text-navy-100/80 transition hover:bg-white/[0.06] hover:text-white"
+              className="flex w-full items-center gap-2.5 rounded-none border border-transparent px-3 py-2 text-left text-[12.5px] font-semibold text-navy-100/80 transition hover:border-cyan-400/25 hover:bg-white/[0.06] hover:text-white"
             >
               <Settings className="h-4 w-4 text-navy-300" aria-hidden="true" />
               Settings
@@ -597,7 +597,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="mobile-bottom-nav no-print fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-2 pb-safe pt-1.5 shadow-[0_-8px_30px_-16px_rgba(15,23,42,0.35)] backdrop-blur-md md:hidden"
+      className="mobile-bottom-nav no-print fixed inset-x-0 bottom-0 z-40 border-t border-emerald-500/30 bg-white/95 px-2 pb-safe pt-1.5 shadow-[0_-8px_30px_-16px_rgba(0,240,255,0.35)] backdrop-blur-md md:hidden"
     >
       <div className={cn('mx-auto grid max-w-lg', gridClass)}>
         {tabs.map((tab) => {
@@ -619,7 +619,7 @@ export function MobileBottomNav() {
               }}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-extrabold transition',
+                'relative flex min-h-[56px] flex-col items-center justify-center gap-0.5 rounded-none px-1 py-1.5 text-[10px] font-extrabold transition',
                 active ? 'text-emerald-700' : tab.highlight ? 'text-emerald-700' : 'text-slate-500 hover:text-navy-900',
               )}
             >
@@ -638,7 +638,7 @@ export function MobileBottomNav() {
               )}
               <span
                 className={cn(
-                  'flex h-8 w-11 items-center justify-center rounded-xl transition',
+                  'flex h-8 w-11 items-center justify-center rounded-none border border-transparent transition',
                   active ? 'bg-emerald-50 text-emerald-700' : tab.highlight ? 'bg-emerald-50/70 text-emerald-700' : 'text-slate-500',
                 )}
               >

@@ -1,20 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#070B14"/>
-      <stop offset="0.55" stop-color="#12182C"/>
-      <stop offset="1" stop-color="#1E143B"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#060913"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#111030"/>
     </linearGradient>
-    <linearGradient id="s" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#A78BFA"/>
-      <stop offset="0.5" stop-color="#34D399"/>
-      <stop offset="1" stop-color="#059669"/>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00FF9D"/>
+      <stop offset="0.48" stop-color="#00F0FF"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00FF9D"/>
+      <stop offset="0.52" stop-color="#00F0FF"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="fb" x1="1" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#00F0FF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#4338CA" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="fa" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#00FF9D" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#00F0FF" stop-opacity="0.05"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="url(#g)"/>
-  <line x1="32" y1="5" x2="32" y2="11" stroke="#A78BFA" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
-  <line x1="5" y1="32" x2="11" y2="32" stroke="#34D399" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
-  <line x1="53" y1="32" x2="59" y2="32" stroke="#34D399" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
-  <path d="M32 13l15 5.5v11.5c0 10-6.5 18-15 22-8.5-4-15-12-15-22V18.5L32 13z" fill="none" stroke="url(#s)" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="M24.5 31.5l5 5 10-11" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sharp outer crypto frame -->
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" fill="url(#bg)" stroke="url(#frame)" stroke-width="1.5"/>
+  <path d="M1.75 8.5V1.75H8.5" fill="none" stroke="#00FF9D" stroke-width="2" stroke-linecap="square"/>
+  <path d="M55.5 62.25H62.25V55.5" fill="none" stroke="#00F0FF" stroke-width="2" stroke-linecap="square"/>
+
+  <!-- BOM crosshair axes -->
+  <g stroke="url(#frame)" stroke-width="1.35" stroke-linecap="square" stroke-opacity="0.88">
+    <path d="M32 3.4V7.4M32 55.6V60.6M3.4 32H8M56 32H60.6"/>
+  </g>
+  <circle cx="32" cy="3.1" r="0.75" fill="#00F0FF"/>
+  <circle cx="3.1" cy="32" r="0.75" fill="#00FF9D"/>
+
+  <!-- Cryptographic shield -->
+  <path d="M32 8.2 L53 15 V30.4 C53 41.6 44.6 49.7 32 54.8 C19.4 49.7 11 41.6 11 30.4 V15 Z" fill="#071019" stroke="url(#shield)" stroke-width="1.7" stroke-linejoin="miter"/>
+  <path d="M32 11.2 L50 16.8 V30.2 C50 39.9 43 47.1 32 51.6 Z" fill="url(#fb)" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="0.65"/>
+  <path d="M32 11.2 L14 16.8 V30.2 C14 39.9 21 47.1 32 51.6 Z" fill="url(#fa)" stroke="#00FF9D" stroke-opacity="0.5" stroke-width="0.65"/>
+
+  <!-- B/M facet monogram -->
+  <path d="M22.5 28.4 L32 21.4 L41.5 28.4" fill="none" stroke="#E6FFFA" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M26.5 28.4 L32 24.4 L37.5 28.4" fill="none" stroke="#00F0FF" stroke-width="1.15" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M25 30.8V43.2" stroke="#00FF9D" stroke-width="2.2" stroke-linecap="square"/>
+  <path d="M25 31.2 H34.2 L38 34.4 L34.2 37.6 H25 Z" fill="#00FF9D" fill-opacity="0.16" stroke="#00FF9D" stroke-width="1.45" stroke-linejoin="miter"/>
+  <path d="M25 37.6 H35.6 L40 40.5 L35.6 43.2 H25 Z" fill="#00F0FF" fill-opacity="0.14" stroke="#00F0FF" stroke-width="1.45" stroke-linejoin="miter"/>
+  <path d="M28 33.2 H33.2 L34.8 34.4 L33.2 35.6 H28 Z" fill="#071019"/>
+  <path d="M28 39.2 H34.2 L35.8 40.5 L34.2 41.6 H28 Z" fill="#071019"/>
+
+  <!-- Node constellation -->
+  <g stroke="#060913" stroke-width="0.55">
+    <circle cx="32" cy="8.2" r="1.25" fill="#00FF9D"/>
+    <circle cx="53" cy="15" r="1.2" fill="#00F0FF"/>
+    <circle cx="11" cy="15" r="1.2" fill="#00FF9D"/>
+    <circle cx="11" cy="30.4" r="1.15" fill="#00F0FF"/>
+    <circle cx="53" cy="30.4" r="1.15" fill="#00FF9D"/>
+    <circle cx="32" cy="54.8" r="1.25" fill="#00F0FF"/>
+  </g>
 </svg>

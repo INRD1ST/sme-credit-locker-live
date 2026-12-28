@@ -428,7 +428,7 @@ export function LoanAuctionPage() {
       )}
 
       {/* My RFQs */}
-      <section className="card overflow-hidden">
+      <section className="card tech-corner-bracket relative overflow-hidden border-emerald-500/25 shadow-[0_0_48px_-32px_rgba(0,255,157,0.6)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <div>
             <h3 className="text-[15px] font-extrabold tracking-tight text-navy-950">Your Loan Auctions</h3>
@@ -476,8 +476,10 @@ export function LoanAuctionPage() {
                 <article
                   key={rfq.id}
                   className={cn(
-                    'flex flex-col rounded-2xl border bg-white p-4 transition',
-                    selected ? 'border-navy-900 ring-2 ring-navy-900/80' : 'border-slate-200 hover:border-navy-300',
+                    'tech-corner-bracket relative flex flex-col rounded-none border bg-white p-4 transition',
+                    selected
+                      ? 'border-emerald-400 shadow-[0_0_28px_-12px_rgba(0,255,157,0.6)] ring-2 ring-emerald-400/35'
+                      : 'border-emerald-500/20 hover:border-emerald-400/60 hover:shadow-[0_0_24px_-14px_rgba(0,240,255,0.5)]',
                   )}
                 >
                   <button type="button" onClick={() => setSelectedRfqId(rfq.id)} className="text-left">
@@ -533,7 +535,7 @@ export function LoanAuctionPage() {
 
       {/* Competing blind offers */}
       {selectedRfq && (
-        <section className="card overflow-hidden border-navy-200">
+        <section className="card tech-corner-bracket relative overflow-hidden border-emerald-500/25 shadow-[0_0_52px_-30px_rgba(0,240,255,0.6)]">
           <div className="flex flex-col gap-3 border-b border-slate-100 bg-gradient-to-r from-slate-50 via-white to-emerald-50/40 px-5 py-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-emerald-300">
@@ -585,8 +587,8 @@ export function LoanAuctionPage() {
                     <article
                       key={bid.id}
                       className={cn(
-                        'rounded-2xl border bg-white p-4 shadow-sm',
-                        isWinner ? 'border-emerald-300 bg-emerald-50/40' : 'border-[#E2E8F0]',
+                        'tech-corner-bracket relative rounded-none border bg-white p-4 shadow-sm',
+                        isWinner ? 'border-emerald-400 bg-emerald-50/40' : 'border-emerald-500/20',
                       )}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -686,7 +688,7 @@ export function LoanAuctionPage() {
               </div>
 
               {/* Desktop bid table */}
-              <div className="hidden overflow-x-auto md:block">
+              <div className="tech-corner-bracket relative hidden overflow-x-auto border border-emerald-500/20 md:block">
                 <table className="w-full min-w-[1080px] border-collapse text-left">
                 <thead className="table-head">
                   <tr>

@@ -11,6 +11,7 @@ import {
 } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { Loader2, ShieldCheck } from 'lucide-react';
+import { BomMark } from '../components/BomMark';
 import {
   CA_MEMBERSHIP_NO,
   CONSENT_SCOPES,
@@ -358,14 +359,15 @@ function dbRoleToRole(role: DbRole): Role {
 
 function BootSplash({ label = 'Verifying vault & computing SHA-256 fingerprints…' }: { label?: string }) {
   return (
-    <div className="hero-grid flex min-h-screen items-center justify-center bg-navy-950 px-6">
-      <div className="text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/30 bg-white/[0.06] shadow-lift">
-          <ShieldCheck className="h-8 w-8 text-emerald-400" aria-hidden="true" />
-        </div>
+    <div className="hero-grid flex min-h-screen items-center justify-center bg-[#060913] px-6">
+      <div className="tech-corner-bracket relative flex w-full max-w-md flex-col items-center rounded-none border border-emerald-500/25 bg-[#0b1220]/90 px-6 py-8 text-center backdrop-blur-md">
+        <BomMark size={88} className="drop-shadow-[0_0_28px_rgba(0,255,157,0.45)]" />
         <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-white">SME Credit Locker</h1>
-        <p className="mt-1.5 text-sm font-medium text-navy-200">Business Credit Vault · Consent-first Lender Data Room</p>
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-semibold text-navy-100">
+        <p className="mt-1 font-mono text-[9.5px] font-bold uppercase tracking-[0.22em] text-emerald-300">
+          BOM PROTOCOL · CREDIT VAULT
+        </p>
+        <p className="mt-1.5 text-sm font-medium text-slate-300">Business Credit Vault · Consent-first Lender Data Room</p>
+        <div className="mt-6 inline-flex items-center gap-2 rounded-none border border-emerald-400/25 bg-emerald-400/10 px-4 py-2 text-xs font-semibold text-emerald-100">
           <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-400" aria-hidden="true" />
           {label}
         </div>
@@ -504,7 +506,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   if (bootError && !appUser) {
     return (
       <div className="hero-grid flex min-h-screen items-center justify-center bg-navy-950 px-6">
-        <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white p-6 text-center shadow-modal">
+        <div className="tech-corner-bracket relative w-full max-w-md rounded-none border border-emerald-500/25 bg-white p-6 text-center shadow-modal">
           <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600">
             <ShieldCheck className="h-6 w-6" aria-hidden="true" />
           </span>

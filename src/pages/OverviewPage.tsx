@@ -481,7 +481,7 @@ export function OverviewPage() {
                 key={action.title}
                 type="button"
                 onClick={action.onClick}
-                className="card group flex h-full flex-col p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lift"
+                className="card tech-corner-bracket group flex h-full flex-col p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_0_30px_-14px_rgba(0,240,255,0.55)]"
               >
                 <div className="flex items-start gap-3">
                   <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', toneClasses[action.tone])}>
@@ -525,8 +525,12 @@ export function OverviewPage() {
               key={kpi.label}
               type="button"
               onClick={() => navigate(kpi.page)}
-              className="card group flex flex-col p-5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lift"
+              className="card tech-corner-bracket group flex flex-col p-5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/70 hover:shadow-[0_0_30px_-14px_rgba(0,255,157,0.55)]"
             >
+              <span
+                className="pointer-events-none absolute left-0 top-0 h-[2px] w-14 bg-gradient-to-r from-emerald-400 via-cyan-400 to-transparent"
+                aria-hidden="true"
+              />
               <div className="flex items-start justify-between gap-3">
                 <p className="label">{kpi.label}</p>
                 <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', kpi.iconClass)}>
@@ -546,7 +550,7 @@ export function OverviewPage() {
 
       {/* Insight banner */}
       {topFlag ? (
-        <div className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="tech-corner-bracket relative flex flex-col gap-3 rounded-none border border-amber-200 border-l-2 border-l-amber-400 bg-amber-50/80 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
               <AlertTriangle className="h-4 w-4" aria-hidden="true" />
@@ -566,7 +570,7 @@ export function OverviewPage() {
           </Button>
         </div>
       ) : (
-        <div className="flex flex-col gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="tech-corner-bracket relative flex flex-col gap-3 rounded-none border border-emerald-200 border-l-2 border-l-emerald-500 bg-emerald-50/70 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
@@ -592,7 +596,7 @@ export function OverviewPage() {
         <button
           type="button"
           onClick={() => navigate('stock-dp')}
-          className="card group flex items-center gap-3.5 p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lift"
+          className="card tech-corner-bracket group flex items-center gap-3.5 p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_0_30px_-14px_rgba(0,240,255,0.55)]"
         >
           <span
             className={cn(
@@ -628,7 +632,7 @@ export function OverviewPage() {
         <button
           type="button"
           onClick={() => navigate('insurance')}
-          className="card group flex items-center gap-3.5 p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lift"
+          className="card tech-corner-bracket group flex items-center gap-3.5 p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_0_30px_-14px_rgba(0,240,255,0.55)]"
         >
           <span
             className={cn(
@@ -672,7 +676,7 @@ export function OverviewPage() {
       {(openQueries.length > 0 || rejectedCollateral.length > 0) && (
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
           {openQueries.length > 0 && (
-            <section className="card overflow-hidden border-amber-200">
+            <section className="card tech-corner-bracket relative overflow-hidden border-amber-200">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 bg-amber-50/70 px-4 py-3">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white">
@@ -725,7 +729,7 @@ export function OverviewPage() {
           )}
 
           {rejectedCollateral.length > 0 && (
-            <section className="card overflow-hidden border-red-200" role="alert">
+            <section className="card tech-corner-bracket relative overflow-hidden border-red-200" role="alert">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-red-100 bg-red-50/70 px-4 py-3">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
@@ -768,7 +772,7 @@ export function OverviewPage() {
 
       {/* Chart + priority actions */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <section className="card flex flex-col p-5 xl:col-span-8 sm:p-6">
+        <section className="card tech-corner-bracket relative flex flex-col p-5 shadow-[0_0_42px_-30px_rgba(0,240,255,0.65)] xl:col-span-8 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h3 className="text-[15px] font-extrabold tracking-tight text-navy-950">Cashflow vs GST vs book revenue</h3>
@@ -798,7 +802,7 @@ export function OverviewPage() {
           </div>
         </section>
 
-        <section className="card flex flex-col p-5 xl:col-span-4 sm:p-6">
+        <section className="card tech-corner-bracket relative flex flex-col p-5 shadow-[0_0_42px_-30px_rgba(0,240,255,0.65)] xl:col-span-4 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-[15px] font-extrabold tracking-tight text-navy-950">Priority actions</h3>
@@ -825,7 +829,7 @@ export function OverviewPage() {
                   key={action.title}
                   type="button"
                   onClick={action.onClick}
-                  className="group flex w-full items-start gap-3 rounded-xl border border-slate-200/80 bg-white px-3 py-3 text-left transition hover:border-navy-200 hover:bg-slate-50/60"
+                  className="group flex w-full items-start gap-3 rounded-none border border-slate-200/80 bg-white px-3 py-3 text-left transition hover:border-emerald-400/50 hover:bg-slate-50/60 hover:shadow-[0_0_22px_-12px_rgba(0,240,255,0.5)]"
                 >
                   <span className={cn('mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', toneClasses[action.tone])}>
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -844,7 +848,7 @@ export function OverviewPage() {
           </div>
 
           {topOffer && (
-            <div className="mt-4 rounded-2xl border border-navy-100 bg-navy-50/50 p-3.5">
+            <div className="mt-4 rounded-none border border-cyan-500/25 bg-gradient-to-br from-cyan-50/70 to-white p-3.5">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.11em] text-navy-600">Best lender match</p>
                 <Badge tone="emerald">{topOffer.matchLabel}</Badge>
@@ -884,7 +888,7 @@ export function OverviewPage() {
       {/* Bottom row */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Vault health */}
-        <section className="card flex h-full flex-col p-5">
+        <section className="card tech-corner-bracket relative flex h-full flex-col p-5 shadow-[0_0_42px_-30px_rgba(0,255,157,0.6)]">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-[15px] font-extrabold tracking-tight text-navy-950">Vault health</h3>
@@ -939,7 +943,7 @@ export function OverviewPage() {
         </section>
 
         {/* Active consents */}
-        <section className="card flex h-full flex-col p-5">
+        <section className="card tech-corner-bracket relative flex h-full flex-col p-5 shadow-[0_0_42px_-30px_rgba(0,255,157,0.6)]">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-[15px] font-extrabold tracking-tight text-navy-950">Active consents</h3>
@@ -1012,7 +1016,7 @@ export function OverviewPage() {
         </section>
 
         {/* Compliance calendar */}
-        <section className="card flex h-full flex-col p-5">
+        <section className="card tech-corner-bracket relative flex h-full flex-col p-5 shadow-[0_0_42px_-30px_rgba(0,255,157,0.6)]">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-[15px] font-extrabold tracking-tight text-navy-950">Compliance calendar</h3>

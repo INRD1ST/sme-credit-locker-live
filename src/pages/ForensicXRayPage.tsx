@@ -43,7 +43,7 @@ function FindingCard({ finding, tone }: { finding: ForensicFinding; tone: 'red' 
         : 'border-emerald-200 bg-emerald-50/50';
   const titleTone = tone === 'red' ? 'text-red-950' : tone === 'amber' ? 'text-amber-950' : 'text-emerald-950';
   return (
-    <article className={cn('rounded-2xl border p-3.5', toneClasses)}>
+    <article className={cn('tech-corner-bracket relative rounded-none border p-3.5', toneClasses)}>
       <p className={cn('text-[12px] font-extrabold leading-snug', titleTone)}>{finding.title}</p>
       <p className="mt-1 text-[11px] leading-relaxed text-slate-600">{finding.detail}</p>
       <p className="mt-2 rounded-xl bg-white/75 px-2.5 py-2 text-[10.5px] leading-relaxed text-slate-600 ring-1 ring-inset ring-black/[0.04]">
@@ -110,7 +110,7 @@ export function ForensicXRayPage() {
   return (
     <div className="space-y-5">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1a0b2e] via-navy-950 to-navy-900 p-5 text-white shadow-lift sm:p-6">
+      <section className="tech-corner-bracket relative overflow-hidden rounded-none border border-emerald-400/25 bg-gradient-to-br from-[#1a0b2e] via-navy-950 to-navy-900 p-5 text-white shadow-lift sm:p-6">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
         <div className="relative z-10 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
           <div>
@@ -139,7 +139,7 @@ export function ForensicXRayPage() {
       </section>
 
       {/* Forensic X-Ray */}
-      <section className="card overflow-hidden">
+      <section className="card tech-corner-bracket relative overflow-hidden border-emerald-500/25 shadow-[0_0_48px_-32px_rgba(0,255,157,0.6)]">
         <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700">
@@ -168,7 +168,7 @@ export function ForensicXRayPage() {
             ].map((stat) => {
               const Icon = stat.icon;
               return (
-                <div key={stat.label} className={cn('flex items-center gap-3 rounded-2xl border px-3.5 py-3', stat.tone)}>
+                <div key={stat.label} className={cn('tech-corner-bracket relative flex items-center gap-3 rounded-none border px-3.5 py-3', stat.tone)}>
                   <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                   <div>
                     <p className="text-[9.5px] font-extrabold uppercase tracking-[0.1em] opacity-80">{stat.label}</p>
@@ -243,7 +243,7 @@ export function ForensicXRayPage() {
       </section>
 
       {/* 90-Day Credit Time-Machine */}
-      <section className="card overflow-hidden border-navy-200">
+      <section className="card tech-corner-bracket relative overflow-hidden border-cyan-500/25 shadow-[0_0_48px_-32px_rgba(0,240,255,0.6)]">
         <div className="flex flex-col gap-3 border-b border-slate-100 bg-gradient-to-r from-slate-50 via-white to-emerald-50/40 px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-emerald-300">

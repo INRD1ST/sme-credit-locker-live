@@ -158,7 +158,7 @@ export function BankAuctionsPage() {
   return (
     <div className="space-y-5">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-[#173B66] p-5 text-white shadow-lift sm:p-6">
+      <section className="tech-corner-bracket relative overflow-hidden rounded-none border border-emerald-400/25 bg-gradient-to-br from-navy-950 via-navy-900 to-[#173B66] p-5 text-white shadow-lift sm:p-6">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="relative z-10 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
           <div>
@@ -201,7 +201,7 @@ export function BankAuctionsPage() {
       )}
 
       {/* Open auctions */}
-      <section className="card overflow-hidden">
+      <section className="card tech-corner-bracket relative overflow-hidden border-emerald-500/25 shadow-[0_0_48px_-32px_rgba(0,240,255,0.6)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-800">
@@ -257,7 +257,7 @@ export function BankAuctionsPage() {
               const chainLabel =
                 metrics.latest_chain_hash === 'GENESIS' ? 'GENESIS' : shortHash(metrics.latest_chain_hash, 10, 8);
               return (
-                <article key={rfq.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-card transition hover:border-navy-300">
+                <article key={rfq.id} className="tech-corner-bracket relative flex flex-col rounded-none border border-emerald-500/20 bg-white p-4 shadow-card transition hover:border-emerald-400/60 hover:shadow-[0_0_28px_-12px_rgba(0,240,255,0.55)]">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <span className="rounded-lg bg-navy-900 px-2.5 py-1 font-mono text-[11px] font-extrabold tracking-[0.08em] text-emerald-300">
@@ -348,7 +348,7 @@ export function BankAuctionsPage() {
       </section>
 
       {/* My bids tracker */}
-      <section className="card overflow-hidden">
+      <section className="card tech-corner-bracket relative overflow-hidden border-emerald-500/25 shadow-[0_0_48px_-32px_rgba(0,255,157,0.6)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">

@@ -248,16 +248,20 @@ export function TopBar() {
 
   return (
     <>
-      <header className="no-print sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/92 backdrop-blur-md">
+      <header className="no-print sticky top-0 z-30 border-b border-emerald-500/25 bg-white/92 shadow-[0_14px_40px_-32px_rgba(0,240,255,0.55)] backdrop-blur-md">
         {/* Portal accent strip */}
         <div className={cn('portal-strip', roleMeta.strip)} aria-hidden="true" />
+        <div
+          className="h-px w-full bg-gradient-to-r from-emerald-400/80 via-cyan-400/60 to-indigo-500/0"
+          aria-hidden="true"
+        />
         {/* Row 1: page title + user badge + actions */}
         <div className="flex flex-col gap-3 px-4 pb-2.5 pt-3 sm:px-6 xl:flex-row xl:items-center xl:justify-between xl:gap-4 lg:px-8">
           <div className="flex min-w-0 items-center gap-3 xl:flex-1">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy-900 shadow-sm transition hover:bg-slate-50 md:hidden"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-emerald-500/25 bg-white text-navy-900 shadow-sm transition hover:border-emerald-400/60 hover:bg-slate-50 md:hidden"
               aria-label="Open navigation"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
@@ -279,8 +283,8 @@ export function TopBar() {
           </div>
 
           <div className="flex max-w-full flex-wrap items-center gap-2 sm:gap-2.5 xl:shrink-0 xl:flex-nowrap">
-            <div className="flex min-w-0 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 shadow-sm">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-navy-800 to-navy-950 text-[11px] font-extrabold text-emerald-300">
+            <div className="tech-corner-bracket relative flex min-w-0 items-center gap-2.5 rounded-none border border-emerald-500/20 bg-white px-3 py-1.5 shadow-[0_0_24px_-16px_rgba(0,240,255,0.6)]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-none border border-emerald-400/30 bg-gradient-to-br from-[#060913] to-[#111030] text-[11px] font-extrabold text-emerald-300">
                 {initials(appUser.full_name || appUser.email || 'User')}
               </span>
               <div className="min-w-0">
@@ -297,7 +301,7 @@ export function TopBar() {
               <button
                 type="button"
                 onClick={() => void signOut()}
-                className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-none border border-slate-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-600 transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"
                 title={`Sign out ${appUser.email ?? ''}`}
               >
                 <LogOut className="h-3 w-3" aria-hidden="true" />
@@ -318,7 +322,7 @@ export function TopBar() {
                 aria-expanded={bellOpen}
                 aria-haspopup="true"
                 title="Live notifications"
-                className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-emerald-300 hover:text-navy-900"
+                className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-emerald-400/60 hover:text-navy-900 hover:shadow-[0_0_20px_-8px_rgba(0,255,157,0.6)]"
               >
                 <Bell className={cn('h-[18px] w-[18px]', unreadNotificationCount > 0 && 'text-emerald-700')} aria-hidden="true" />
                 {unreadNotificationCount > 0 && (
@@ -329,7 +333,7 @@ export function TopBar() {
               </button>
 
               {bellOpen && (
-                <div className="absolute right-0 top-[calc(100%+8px)] z-50 w-[min(380px,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white text-left shadow-modal animate-slideUp">
+                <div className="tech-corner-bracket absolute right-0 top-[calc(100%+8px)] z-50 w-[min(380px,calc(100vw-1.5rem))] overflow-hidden rounded-none border border-emerald-500/30 bg-white text-left shadow-modal animate-slideUp">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-3">
                     <div>
                       <p className="text-[12.5px] font-extrabold tracking-tight text-[#0F172A]">Live notifications</p>
@@ -342,7 +346,7 @@ export function TopBar() {
                         type="button"
                         onClick={markAllNotificationsRead}
                         disabled={unreadNotificationCount === 0}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-[10px] font-extrabold text-slate-600 transition hover:border-slate-300 hover:text-navy-900 disabled:opacity-40"
+                        className="inline-flex items-center gap-1 rounded-none border border-[#E2E8F0] bg-white px-2 py-1 text-[10px] font-extrabold text-slate-600 transition hover:border-emerald-400/50 hover:text-navy-900 disabled:opacity-40"
                         title="Mark all as read"
                       >
                         <CheckCheck className="h-3 w-3" aria-hidden="true" />
@@ -352,7 +356,7 @@ export function TopBar() {
                         type="button"
                         onClick={clearNotifications}
                         disabled={notifications.length === 0}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-[10px] font-bold text-slate-600 transition hover:border-red-200 hover:text-red-700 disabled:opacity-40"
+                        className="inline-flex items-center gap-1 rounded-none border border-[#E2E8F0] bg-white px-2 py-1 text-[10px] font-bold text-slate-600 transition hover:border-red-300 hover:text-red-700 disabled:opacity-40"
                         title="Clear notification feed"
                       >
                         <Trash2 className="h-3 w-3" aria-hidden="true" />
@@ -420,7 +424,7 @@ export function TopBar() {
               type="button"
               onClick={() => void handleRefresh()}
               disabled={refreshing}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-navy-900 disabled:opacity-60"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-cyan-400/60 hover:text-navy-900 disabled:opacity-60"
               aria-label="Refresh data from Supabase"
               title="Refresh data from Supabase"
             >
@@ -429,7 +433,7 @@ export function TopBar() {
             <button
               type="button"
               onClick={openSettings}
-              className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-navy-900"
+              className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-slate-200 bg-white text-slate-600 shadow-sm transition hover:border-cyan-400/60 hover:text-navy-900"
               aria-label="Open settings"
               title="Settings"
             >
@@ -448,7 +452,7 @@ export function TopBar() {
         <div className="border-t border-slate-100 bg-slate-50/70">
           <div className="flex flex-col gap-2 px-4 py-2 sm:px-6 xl:flex-row xl:items-center xl:justify-between xl:gap-4 lg:px-8">
             <div className="flex min-w-0 flex-1 items-center gap-2.5">
-              <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-xl shadow-sm', roleMeta.iconTile)}>
+              <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-none border border-white/15 shadow-sm', roleMeta.iconTile)}>
                 <ActiveRoleIcon className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
@@ -490,7 +494,7 @@ export function TopBar() {
                         id="borrower-select"
                         value={state.activeProfileId}
                         onChange={(event) => switchProfile(event.target.value as ProfileId)}
-                        className="h-9 max-w-[230px] appearance-none rounded-xl border border-slate-200 bg-white pl-3 pr-8 text-[11.5px] font-bold text-navy-950 shadow-sm transition hover:border-slate-300 focus:border-navy-500 focus:outline-none focus:ring-2 focus:ring-navy-500/15"
+                        className="h-9 max-w-[230px] appearance-none rounded-none border border-slate-200 bg-white pl-3 pr-8 text-[11.5px] font-bold text-navy-950 shadow-sm transition hover:border-emerald-400/50 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                       >
                         {clients.map((item) => (
                           <option key={item.id} value={item.id}>
@@ -500,7 +504,7 @@ export function TopBar() {
                       </select>
                     </SelectShell>
                   ) : (
-                    <span className="inline-flex h-9 max-w-[280px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[11.5px] font-bold text-navy-950 shadow-sm">
+                    <span className="inline-flex h-9 max-w-[280px] items-center gap-1.5 rounded-none border border-slate-200 bg-white px-3 text-[11.5px] font-bold text-navy-950 shadow-sm">
                       <Briefcase className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
                       <span className="truncate">{profile.name}</span>
                       <span className="hidden font-mono text-[10px] font-semibold text-slate-400 sm:inline">· {profile.gstin}</span>
@@ -509,7 +513,7 @@ export function TopBar() {
                   <button
                     type="button"
                     onClick={() => setAddBusinessOpen(true)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 text-[11.5px] font-extrabold text-emerald-800 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-100"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-none border border-emerald-300 bg-emerald-50 px-3 text-[11.5px] font-extrabold text-emerald-800 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-100 hover:shadow-[0_0_18px_-8px_rgba(0,255,157,0.65)]"
                   >
                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     Add Business
@@ -517,7 +521,7 @@ export function TopBar() {
                   <button
                     type="button"
                     onClick={() => setAssignCaOpen(true)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[11.5px] font-bold text-navy-900 shadow-sm transition hover:border-navy-300 hover:bg-slate-50"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-none border border-slate-200 bg-white px-3 text-[11.5px] font-bold text-navy-900 shadow-sm transition hover:border-cyan-400/50 hover:bg-slate-50"
                     title={profile.ca.email && /@/.test(profile.ca.email) ? `Assigned CA: ${profile.ca.email}` : 'Assign a CA email'}
                   >
                     <UserCog className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
@@ -537,7 +541,7 @@ export function TopBar() {
                         id="borrower-select"
                         value={state.activeProfileId}
                         onChange={(event) => switchProfile(event.target.value as ProfileId)}
-                        className="h-9 max-w-[240px] appearance-none rounded-xl border border-slate-200 bg-white pl-3 pr-8 text-[11.5px] font-bold text-navy-950 shadow-sm transition hover:border-slate-300 focus:border-navy-500 focus:outline-none focus:ring-2 focus:ring-navy-500/15"
+                        className="h-9 max-w-[240px] appearance-none rounded-none border border-slate-200 bg-white pl-3 pr-8 text-[11.5px] font-bold text-navy-950 shadow-sm transition hover:border-emerald-400/50 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                       >
                         {clients.map((item) => (
                           <option key={item.id} value={item.id}>
@@ -547,14 +551,14 @@ export function TopBar() {
                       </select>
                     </SelectShell>
                   ) : (
-                    <span className="inline-flex h-9 max-w-[280px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[11.5px] font-bold text-navy-950 shadow-sm">
+                    <span className="inline-flex h-9 max-w-[280px] items-center gap-1.5 rounded-none border border-slate-200 bg-white px-3 text-[11.5px] font-bold text-navy-950 shadow-sm">
                       <Briefcase className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
                       <span className="truncate">{profile.name}</span>
                       <span className="hidden font-mono text-[10px] font-semibold text-slate-400 sm:inline">· {profile.gstin || 'GSTIN pending'}</span>
                     </span>
                   )}
                   {role === 'lender' && (
-                    <span className="inline-flex h-9 max-w-[240px] items-center gap-1.5 rounded-xl border border-navy-200 bg-navy-50/60 px-3 text-[11.5px] font-bold text-navy-950 shadow-sm">
+                    <span className="inline-flex h-9 max-w-[240px] items-center gap-1.5 rounded-none border border-cyan-500/25 bg-cyan-50/60 px-3 text-[11.5px] font-bold text-navy-950 shadow-sm">
                       <Landmark className="h-3.5 w-3.5 shrink-0 text-navy-600" aria-hidden="true" />
                       <span className="truncate">{appUser.org_name || activeLender.name}</span>
                       <span className="hidden font-mono text-[10px] font-semibold text-slate-500 xl:inline">
@@ -566,7 +570,7 @@ export function TopBar() {
               )}
 
               {role === 'verifier' && (
-                <span className="inline-flex h-9 max-w-[300px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 px-3 text-[11.5px] font-bold text-emerald-950 shadow-sm">
+                <span className="inline-flex h-9 max-w-[300px] items-center gap-1.5 rounded-none border border-emerald-300/60 bg-emerald-50/60 px-3 text-[11.5px] font-bold text-emerald-950 shadow-sm">
                   <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
                   <span className="truncate">{appUser.org_name || 'Government / Registry Verifier'}</span>
                   <span className="hidden font-mono text-[10px] font-semibold text-emerald-700/80 xl:inline">

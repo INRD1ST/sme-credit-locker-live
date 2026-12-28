@@ -179,7 +179,7 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         className={cn(
-          'relative flex max-h-[93vh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/40 bg-white shadow-modal animate-slideUp sm:rounded-2xl',
+          'tech-corner-bracket relative flex max-h-[93vh] w-full flex-col overflow-hidden rounded-none border border-emerald-500/25 bg-white shadow-modal animate-slideUp',
           modalSizes[size],
         )}
       >

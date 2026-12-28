@@ -1,24 +1,106 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SME Credit Locker by BOM Protocol">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#070B14"/>
-      <stop offset="0.55" stop-color="#11172B"/>
-      <stop offset="1" stop-color="#1E143B"/>
+      <stop offset="0" stop-color="#060913"/>
+      <stop offset="0.55" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#111030"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00FF9D"/>
+      <stop offset="0.48" stop-color="#00F0FF"/>
+      <stop offset="1" stop-color="#4F46E5"/>
     </linearGradient>
     <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#A78BFA"/>
-      <stop offset="0.5" stop-color="#34D399"/>
-      <stop offset="1" stop-color="#059669"/>
+      <stop offset="0" stop-color="#00FF9D"/>
+      <stop offset="0.52" stop-color="#00F0FF"/>
+      <stop offset="1" stop-color="#6366F1"/>
     </linearGradient>
+    <linearGradient id="fa" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#00FF9D" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#00F0FF" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="fb" x1="1" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#00F0FF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#4338CA" stop-opacity="0.12"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="48%" r="50%">
+      <stop offset="0" stop-color="#00F0FF" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#00F0FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <rect x="20" y="20" width="472" height="472" rx="94" fill="none" stroke="#A78BFA" stroke-opacity="0.24" stroke-width="4"/>
-  <!-- BOM Protocol geometric crosshair axes -->
-  <line x1="256" y1="44" x2="256" y2="96" stroke="#A78BFA" stroke-opacity="0.7" stroke-width="12" stroke-linecap="round"/>
-  <line x1="256" y1="416" x2="256" y2="468" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="12" stroke-linecap="round"/>
-  <line x1="44" y1="256" x2="96" y2="256" stroke="#34D399" stroke-opacity="0.6" stroke-width="12" stroke-linecap="round"/>
-  <line x1="416" y1="256" x2="468" y2="256" stroke="#34D399" stroke-opacity="0.6" stroke-width="12" stroke-linecap="round"/>
-  <!-- Sovereign credit vault shield -->
-  <path d="M256 100 L382 146 V248 C382 336 328 398 256 428 C184 398 130 336 130 248 V146 Z" fill="#0B1120" stroke="url(#shield)" stroke-width="16" stroke-linejoin="round"/>
-  <path d="M202 260 L242 298 L318 214" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sharp outer crypto frame -->
+  <rect x="10" y="10" width="492" height="492" fill="url(#bg)" stroke="url(#frame)" stroke-width="12"/>
+
+  <!-- Holographic micro grid -->
+  <g stroke="#00F0FF" stroke-opacity="0.11" stroke-width="3.6">
+    <path d="M12 128H500M12 192H500M12 320H500M12 384H500M128 12V500M192 12V500M320 12V500M384 12V500"/>
+  </g>
+
+  <!-- Neon corner brackets + registration squares -->
+  <g fill="none" stroke-width="16" stroke-linecap="square">
+    <path d="M14 68V14H68" stroke="#00FF9D"/>
+    <path d="M444 498H498V444" stroke="#00F0FF"/>
+  </g>
+  <rect x="15" y="15" width="13.6" height="13.6" fill="#00FF9D"/>
+  <rect x="483.4" y="483.4" width="13.6" height="13.6" fill="#00F0FF"/>
+
+  <!-- BOM crosshair axes -->
+  <g stroke="url(#frame)" stroke-width="10.8" stroke-linecap="square" stroke-opacity="0.88">
+    <path d="M256 27V59M256 445V485M27 256H64M448 256H485"/>
+  </g>
+  <circle cx="256" cy="25" r="6" fill="#00F0FF"/>
+  <circle cx="256" cy="487" r="6" fill="#00FF9D"/>
+  <circle cx="25" cy="256" r="6" fill="#00FF9D"/>
+  <circle cx="487" cy="256" r="6" fill="#00F0FF"/>
+
+  <!-- Ambient halo -->
+  <circle cx="256" cy="256" r="168" fill="url(#halo)"/>
+
+  <!-- Cryptographic shield shell -->
+  <path d="M256 65.6 L424 120 V243.2 C424 332.8 356.8 397.6 256 438.4 C155.2 397.6 88 332.8 88 243.2 V120 Z" fill="#071019" stroke="url(#shield)" stroke-width="13.6" stroke-linejoin="miter"/>
+
+  <!-- Neon facet planes -->
+  <path d="M256 89.6 L400 134.4 V241.6 C400 319.2 344 376.8 256 412.8 Z" fill="url(#fb)" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="5.2"/>
+  <path d="M256 89.6 L112 134.4 V241.6 C112 319.2 168 376.8 256 412.8 Z" fill="url(#fa)" stroke="#00FF9D" stroke-opacity="0.5" stroke-width="5.2"/>
+  <path d="M256 89.6V412.8M112 134.4L256 196L400 134.4M112 241.6H400M172 355.2L256 308L340 355.2" fill="none" stroke="#00F0FF" stroke-opacity="0.34" stroke-width="4.8"/>
+  <path d="M256 65.6V89.6M88 243.2H112M424 243.2H400" stroke="#00FF9D" stroke-opacity="0.55" stroke-width="4.8"/>
+
+  <!-- Internal B/M facet monogram -->
+  <g filter="url(#glow)">
+    <path d="M180 227.2 L256 171.2 L332 227.2" fill="none" stroke="#E6FFFA" stroke-width="16.8" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M212 227.2 L256 195.2 L300 227.2" fill="none" stroke="#00F0FF" stroke-width="9.2" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M200 246.4V345.6" stroke="#00FF9D" stroke-width="17.6" stroke-linecap="square"/>
+    <path d="M200 249.6 H273.6 L304 275.2 L273.6 300.8 H200 Z" fill="#00FF9D" fill-opacity="0.16" stroke="#00FF9D" stroke-width="11.6" stroke-linejoin="miter"/>
+    <path d="M200 300.8 H284.8 L320 323.2 L284.8 345.6 H200 Z" fill="#00F0FF" fill-opacity="0.14" stroke="#00F0FF" stroke-width="11.6" stroke-linejoin="miter"/>
+    <path d="M224 265.6 H265.6 L278.4 275.2 L265.6 284.8 H224 Z" fill="#071019"/>
+    <path d="M224 313.6 H273.6 L286.4 323.2 L273.6 332.8 H224 Z" fill="#071019"/>
+  </g>
+
+  <!-- Node constellation -->
+  <g stroke="#060913" stroke-width="4.4">
+    <circle cx="256" cy="65.6" r="10" fill="#00FF9D"/>
+    <circle cx="424" cy="120" r="9.6" fill="#00F0FF"/>
+    <circle cx="88" cy="120" r="9.6" fill="#00FF9D"/>
+    <circle cx="88" cy="243.2" r="9.2" fill="#00F0FF"/>
+    <circle cx="424" cy="243.2" r="9.2" fill="#00FF9D"/>
+    <circle cx="256" cy="438.4" r="10" fill="#00F0FF"/>
+  </g>
+  <circle cx="180" cy="227.2" r="7.6" fill="#00F0FF"/>
+  <circle cx="332" cy="227.2" r="7.6" fill="#00FF9D"/>
+
+  <!-- Circuit traces -->
+  <g fill="none" stroke-width="5.6" stroke-linecap="square" stroke-opacity="0.65">
+    <path d="M424 288 H460.8 V313.6" stroke="#00F0FF"/>
+    <path d="M88 288 H51.2 V313.6" stroke="#00FF9D"/>
+  </g>
+  <circle cx="460.8" cy="316.8" r="6.8" fill="#00F0FF"/>
+  <circle cx="51.2" cy="316.8" r="6.8" fill="#00FF9D"/>
 </svg>

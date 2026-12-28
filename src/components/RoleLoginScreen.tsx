@@ -1,4 +1,4 @@
-import { useState, type ComponentType } from 'react';
+import { useEffect, useMemo, useState, type ComponentType } from 'react';
 import {
   ArrowRight,
   BadgeCheck,
@@ -14,6 +14,7 @@ import {
   Mail,
   QrCode,
   ShieldCheck,
+  SkipForward,
   Sparkles,
   Unplug,
   UserPlus,
@@ -109,6 +110,185 @@ const TRUST_BULLETS = [
   },
 ];
 
+const HEX_CHARS = '0123456789abcdef';
+
+function randomHex(length: number): string {
+  let out = '';
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    const bytes = new Uint8Array(Math.ceil(length / 2));
+    crypto.getRandomValues(bytes);
+    for (let i = 0; i < bytes.length; i += 1) out += bytes[i].toString(16).padStart(2, '0');
+    return out.slice(0, length);
+  }
+  for (let i = 0; i < length; i += 1) out += HEX_CHARS[Math.floor(Math.random() * HEX_CHARS.length)];
+  return out;
+}
+
+interface SplashTelemetry {
+  columns: string[][];
+  microHashes: string[];
+  ticker: string[];
+}
+
+function buildSplashTelemetry(): SplashTelemetry {
+  const columns = Array.from({ length: 4 }, () =>
+    Array.from({ length: 16 }, () => `${randomHex(8)} ${randomHex(12)} ${randomHex(6)} ${randomHex(4)}`),
+  );
+  const microHashes = Array.from({ length: 12 }, () => randomHex(16));
+  const ticker = Array.from({ length: 12 }, () => randomHex(64));
+  return { columns, microHashes, ticker };
+}
+
+/**
+ * Cinematic dark opening scene: holographic grid, scrolling SHA-256 telemetry,
+ * orbital rings around the glowing BOM cryptographic shield, a sweeping laser
+ * scan and a terminal-style credential-vault boot readout.
+ */
+function VaultIntroSplash({ exiting, onSkip }: { exiting: boolean; onSkip: () => void }) {
+  const telemetry = useMemo(buildSplashTelemetry, []);
+  const [microIdx, setMicroIdx] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setMicroIdx((prev) => (prev + 1) % telemetry.microHashes.length);
+    }, 140);
+    return () => window.clearInterval(id);
+  }, [telemetry.microHashes.length]);
+
+  const renderColumn = (rows: string[], keyPrefix: string, duration: number, delay: number, alignRight = false) => (
+    <div key={keyPrefix} className="h-full min-h-0 flex-1 overflow-hidden">
+      <div className="splash-telemetry-col" style={{ animationDuration: `${duration}s`, animationDelay: `${delay}s` }}>
+        {[...rows, ...rows].map((line, idx) => (
+          <p
+            key={`${keyPrefix}-${idx}`}
+            className={cn(
+              'whitespace-nowrap font-mono text-[8.5px] leading-[1.85] tracking-[0.08em]',
+              alignRight ? 'text-right' : 'text-left',
+              idx % 4 === 0 ? 'text-cyan-300/30' : idx % 3 === 0 ? 'text-indigo-300/25' : 'text-emerald-300/20',
+            )}
+          >
+            {line}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <div
+      className={cn(
+        'splash-root fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#060913] px-4 py-6 text-white',
+        exiting && 'splash-root-exit',
+      )}
+      role="status"
+      aria-label="Establishing secure credential vault"
+    >
+      {/* Holographic cybernetic grid + volumetric glows */}
+      <div className="splash-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(0,240,255,0.16),transparent_38%),radial-gradient(circle_at_50%_52%,rgba(0,255,157,0.12),transparent_58%),linear-gradient(180deg,rgba(6,9,19,0.2)_0%,transparent_28%,transparent_72%,rgba(6,9,19,0.94)_100%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.16] [background-image:repeating-linear-gradient(0deg,rgba(0,240,255,0.4)_0px,rgba(0,240,255,0.4)_1px,transparent_1px,transparent_4px)]"
+        aria-hidden="true"
+      />
+
+      {/* Scrolling SHA-256 telemetry columns */}
+      <div
+        className="pointer-events-none absolute inset-y-0 left-0 hidden w-[26%] gap-3 pl-4 sm:flex lg:w-[28%] lg:pl-8"
+        aria-hidden="true"
+      >
+        {renderColumn(telemetry.columns[0], 'l0', 22, 0)}
+        {renderColumn(telemetry.columns[1], 'l1', 30, -8)}
+      </div>
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[26%] gap-3 pr-4 sm:flex lg:w-[28%] lg:pr-8"
+        aria-hidden="true"
+      >
+        {renderColumn(telemetry.columns[2], 'r0', 26, -4, true)}
+        {renderColumn(telemetry.columns[3], 'r1', 19, -12, true)}
+      </div>
+
+      {/* Sweeping laser scan */}
+      <div className="splash-laser pointer-events-none absolute inset-x-0" aria-hidden="true" />
+
+      {/* Corner Skip button */}
+      <button
+        type="button"
+        onClick={onSkip}
+        className="group absolute right-4 top-4 z-30 inline-flex min-h-0 items-center gap-1.5 rounded-none border border-emerald-400/30 bg-[#060913]/80 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200 backdrop-blur-md transition hover:border-cyan-300/60 hover:text-cyan-100 sm:right-6 sm:top-6"
+      >
+        Skip
+        <SkipForward className="h-3 w-3 transition group-hover:translate-x-0.5" aria-hidden="true" />
+      </button>
+
+      {/* Centered cryptographic reveal */}
+      <div className="relative z-10 flex w-full max-w-[560px] flex-col items-center text-center">
+        <div className="relative mb-5 flex h-[172px] w-[172px] items-center justify-center sm:h-[204px] sm:w-[204px]">
+          <div className="splash-shield-halo absolute inset-6 rounded-full bg-cyan-400/20 blur-2xl" aria-hidden="true" />
+          <span className="splash-orbit absolute inset-0" aria-hidden="true" />
+          <span className="splash-orbit splash-orbit-reverse absolute inset-[16px]" aria-hidden="true" />
+          <span className="splash-orbit splash-orbit-fast absolute inset-[32px]" aria-hidden="true" />
+          <BomMark size={112} className="relative z-10 drop-shadow-[0_0_34px_rgba(0,255,157,0.5)]" />
+        </div>
+
+        <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.34em] text-emerald-300/90 sm:text-[10.5px]">
+          INSTITUTIONAL CREDIT VAULT
+        </p>
+        <h1 className="splash-title-glow mt-2 text-[34px] font-extrabold leading-none tracking-[0.06em] text-white sm:text-[46px]">
+          BOM PROTOCOL
+        </h1>
+        <p className="mt-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-cyan-200/90 sm:text-[12.5px]">
+          SME CREDIT LOCKER
+        </p>
+
+        <div className="mt-5 flex items-center gap-2 font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+          <span
+            className="splash-blink h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#00FF9D]"
+            aria-hidden="true"
+          />
+          SHA256::{telemetry.microHashes[microIdx]}
+        </div>
+
+        {/* Secure credential vault loading bar */}
+        <div className="mt-4 w-full max-w-[420px]">
+          <div
+            className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 font-mono text-[8.5px] font-bold uppercase tracking-[0.12em] text-emerald-200/90 sm:text-[9.5px]"
+            aria-label="ESTABLISHING SECURE CREDENTIAL VAULT... [ 88/100 READY ]"
+          >
+            <span>ESTABLISHING SECURE CREDENTIAL VAULT...</span>
+            <span className="text-cyan-200">[ 88/100 READY ]</span>
+          </div>
+          <div className="mt-2 h-1.5 w-full overflow-hidden border border-emerald-400/25 bg-white/[0.04]">
+            <div className="splash-progress-fill h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-500 shadow-[0_0_12px_rgba(0,240,255,0.75)]" />
+          </div>
+          <p className="mt-2.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-300/90">
+            [ // SECURE TUNNEL ACTIVE ]
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom SHA-256 micro-hash ticker */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden border-t border-emerald-400/15 bg-[#060913]/75 py-1.5"
+        aria-hidden="true"
+      >
+        <div className="splash-hash-ticker flex w-max">
+          {[...telemetry.ticker, ...telemetry.ticker].map((hash, idx) => (
+            <span
+              key={idx}
+              className="whitespace-nowrap px-3 font-mono text-[8.5px] tracking-[0.1em] text-emerald-300/35"
+            >
+              SHA-256 {hash}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function AuthScreen() {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [email, setEmail] = useState('');
@@ -122,6 +302,36 @@ export function AuthScreen() {
   const [banner, setBanner] = useState<{ tone: 'info' | 'success' | 'warning'; message: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [successBusy, setSuccessBusy] = useState(false);
+  const [splashPhase, setSplashPhase] = useState<'active' | 'exiting' | 'done'>(() => {
+    if (typeof window === 'undefined') return 'done';
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'done' : 'active';
+  });
+
+  useEffect(() => {
+    if (splashPhase !== 'active') return undefined;
+    const timer = window.setTimeout(() => setSplashPhase('exiting'), 2000);
+    return () => window.clearTimeout(timer);
+  }, [splashPhase]);
+
+  useEffect(() => {
+    if (splashPhase !== 'exiting') return undefined;
+    const timer = window.setTimeout(() => setSplashPhase('done'), 520);
+    return () => window.clearTimeout(timer);
+  }, [splashPhase]);
+
+  useEffect(() => {
+    if (splashPhase !== 'active') return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSplashPhase('exiting');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [splashPhase]);
+
+  const splashNode =
+    splashPhase !== 'done' ? (
+      <VaultIntroSplash exiting={splashPhase === 'exiting'} onSkip={() => setSplashPhase('exiting')} />
+    ) : null;
 
   const option = ROLE_OPTIONS.find((item) => item.id === role) ?? ROLE_OPTIONS[0];
 
@@ -235,18 +445,24 @@ export function AuthScreen() {
 
   if (successBusy) {
     return (
-      <div className="hero-grid flex min-h-screen items-center justify-center bg-[#07111f] px-6">
-        <div className="text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/30 bg-white/[0.06] shadow-lift">
-            <ShieldCheck className="h-8 w-8 text-emerald-400" aria-hidden="true" />
-          </div>
-          <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-white">SME Credit Locker</h1>
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-semibold text-slate-200">
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-400" aria-hidden="true" />
-            Signing you in and loading your Supabase workspace…
+      <>
+        <div className="hero-grid flex min-h-screen items-center justify-center bg-[#060913] px-6">
+          <div className="tech-corner-bracket relative w-full max-w-sm rounded-none border border-emerald-500/25 bg-[#0b1220]/90 px-8 py-8 text-center backdrop-blur-md">
+            <div className="mx-auto flex h-20 w-20 items-center justify-center">
+              <BomMark size={76} className="drop-shadow-[0_0_24px_rgba(0,255,157,0.45)]" />
+            </div>
+            <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-white">SME Credit Locker</h1>
+            <p className="mt-1 font-mono text-[9.5px] font-bold uppercase tracking-[0.22em] text-emerald-300">
+              BOM PROTOCOL
+            </p>
+            <div className="mt-5 inline-flex items-center gap-2 rounded-none border border-emerald-400/25 bg-emerald-400/10 px-4 py-2 text-xs font-semibold text-emerald-100">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-400" aria-hidden="true" />
+              Signing you in and loading your Supabase workspace…
+            </div>
           </div>
         </div>
-      </div>
+        {splashNode}
+      </>
     );
   }
 
@@ -310,8 +526,11 @@ export function AuthScreen() {
             {TRUST_BULLETS.map((bullet) => {
               const Icon = bullet.icon;
               return (
-                <li key={bullet.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-400/15 text-emerald-300">
+                <li
+                  key={bullet.title}
+                  className="tech-corner-bracket relative rounded-none border border-emerald-400/15 bg-white/[0.04] p-3.5 backdrop-blur-sm"
+                >
+                  <span className="flex h-8 w-8 items-center justify-center rounded-none border border-emerald-400/25 bg-emerald-400/15 text-emerald-300">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <p className="mt-2.5 text-[12px] font-extrabold text-white">{bullet.title}</p>
@@ -336,7 +555,7 @@ export function AuthScreen() {
       {/* ------------------------------------------------------------------ */}
       <section className="flex items-center justify-center px-4 py-8 sm:px-8 lg:px-10 lg:py-10">
         <div className="w-full max-w-[540px]">
-          <div className="rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-card sm:p-7">
+          <div className="tech-corner-bracket relative rounded-none border border-emerald-500/25 bg-white p-5 shadow-card backdrop-blur-md sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] text-violet-700">
@@ -626,6 +845,7 @@ export function AuthScreen() {
           </div>
         </div>
       </section>
+      {splashNode}
     </div>
   );
 }

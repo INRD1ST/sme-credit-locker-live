@@ -112,6 +112,16 @@ export default {
           '0%': { transform: 'rotate(0deg)' },
           '100%': { transform: 'rotate(360deg)' },
         },
+        scanVertical: {
+          '0%': { transform: 'translateY(-110%)', opacity: '0' },
+          '12%': { opacity: '1' },
+          '88%': { opacity: '1' },
+          '100%': { transform: 'translateY(1100%)', opacity: '0' },
+        },
+        neonPulse: {
+          '0%, 100%': { opacity: '0.65', filter: 'drop-shadow(0 0 4px rgba(0,240,255,0.45))' },
+          '50%': { opacity: '1', filter: 'drop-shadow(0 0 12px rgba(0,255,157,0.75))' },
+        },
       },
       animation: {
         fadeIn: 'fadeIn 0.18s ease-out',
@@ -124,6 +134,8 @@ export default {
         flowDash: 'flowDash 1.8s linear infinite',
         scanBeam: 'scanBeam 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite',
         orbitSlow: 'orbitSlow 16s linear infinite',
+        scanVertical: 'scanVertical 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+        neonPulse: 'neonPulse 2.4s ease-in-out infinite',
       },
     },
   },
