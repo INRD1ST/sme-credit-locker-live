@@ -21,6 +21,10 @@ import {
 import { BRAND_BYLINE } from '../data/catalog';
 import { supabase } from '../lib/supabase';
 import { clearPendingDmail, rememberPendingDmail, type DbRole } from '../lib/supabaseStore';
+import { BomMark } from './BomMark';
+import { CreditPipelineAnimation } from './CreditPipelineAnimation';
+import { RegionStatusPill } from './RegionStatusPill';
+import { ThemeToggle } from './ThemeToggle';
 import { Badge, Button, cn } from './ui';
 
 interface RoleOption {
@@ -85,12 +89,6 @@ const ROLE_OPTIONS: RoleOption[] = [
     credentialPlaceholder: 'GOV-MH-0412',
     orgPlaceholder: 'e.g. Maharashtra e-Registry Node',
   },
-];
-
-const BLIND_OFFERS = [
-  { bank: 'Bank A', short: 'PSU Bank', rate: '9.15%', amount: '₹18.5 L', tag: 'Lowest rate' },
-  { bank: 'Bank B', short: 'Private Bank', rate: '9.75%', amount: '₹20.0 L', tag: 'Highest limit' },
-  { bank: 'NBFC C', short: 'NBFC', rate: '10.35%', amount: '₹22.0 L', tag: 'Fastest sanction' },
 ];
 
 const TRUST_BULLETS = [
@@ -255,28 +253,31 @@ export function AuthScreen() {
   return (
     <div className="min-h-screen bg-[#F8F9FB] text-ink lg:grid lg:grid-cols-[1.04fr_0.96fr]">
       {/* ------------------------------------------------------------------ */}
-      {/* Left showcase panel — dark obsidian / emerald gradient              */}
+      {/* Left showcase panel — institutional obsidian × BOM lavender/emerald */}
       {/* ------------------------------------------------------------------ */}
-      <section className="relative isolate overflow-x-clip bg-gradient-to-br from-[#050B14] via-[#0A1A2C] to-[#043A31] px-5 pb-10 pt-6 text-white sm:px-8 lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-9 xl:px-16">
+      <section className="relative isolate overflow-x-clip bg-gradient-to-br from-[#070B14] via-[#0D1426] to-[#171130] px-5 pb-10 pt-6 text-white sm:px-8 lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-9 xl:px-16">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-        <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-violet-500/20 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-emerald-500/15 blur-3xl" aria-hidden="true" />
 
         <div className="relative z-10">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/35 bg-white/[0.07] shadow-inner">
-                <ShieldCheck className="h-5 w-5 text-emerald-400" aria-hidden="true" />
-              </span>
+              <BomMark size={44} className="shadow-lift" />
               <div>
                 <p className="text-[16px] font-extrabold leading-tight tracking-tight">SME Credit Locker</p>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-300">Sovereign business credit vault</p>
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-violet-300">
+                  BOM Protocol · Credit Vault
+                </p>
               </div>
             </div>
-            <span className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[10px] font-extrabold text-emerald-200 sm:inline-flex">
-              <Lock className="h-3 w-3" aria-hidden="true" />
-              RLS enforced
-            </span>
+            <div className="flex items-center gap-2">
+              <RegionStatusPill surface="dark" compact align="right" />
+              <span className="hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[10px] font-extrabold text-emerald-200 xl:inline-flex">
+                <Lock className="h-3 w-3" aria-hidden="true" />
+                RLS enforced
+              </span>
+            </div>
           </div>
 
           <div className="mt-8 max-w-xl lg:mt-12">
@@ -293,69 +294,15 @@ export function AuthScreen() {
             </p>
           </div>
 
-          {/* Anonymized Credit Passport preview + competing blind offers */}
-          <div className="mt-7 grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
-            <div className="relative overflow-hidden rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-white/[0.09] to-emerald-400/[0.05] p-4 shadow-passport backdrop-blur-sm">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-emerald-300">Anonymized SME Credit Passport</p>
-                  <p className="mt-1 text-[13px] font-extrabold text-white">Sunrise Components · Maharashtra</p>
-                </div>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white">
-                  <QrCode className="h-[18px] w-[18px]" aria-hidden="true" />
-                </span>
-              </div>
-              <div className="mt-4 flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-[36px] font-extrabold leading-none tracking-tight text-white">
-                    88<span className="text-[16px] font-bold text-emerald-300">/100</span>
-                  </p>
-                  <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-200">Readiness score</p>
-                </div>
-                <div className="grid flex-1 grid-cols-2 gap-1.5 text-[10px] font-bold">
-                  {['Gov-Verified Patta', 'CA UDIN', 'Mirror Chain Sealed', 'Zero-PII Bid'].map((pill) => (
-                    <span
-                      key={pill}
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.06] px-2 py-1.5 font-semibold text-slate-100"
-                    >
-                      <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-300" aria-hidden="true" />
-                      {pill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                <div className="h-full w-[88%] rounded-full bg-gradient-to-r from-emerald-400 to-teal-300" />
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur-sm">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-[9.5px] font-extrabold uppercase tracking-[0.16em] text-slate-300">Live blind bank offers</p>
-                <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 text-[9px] font-extrabold text-emerald-200">3 banks bidding</span>
-              </div>
-              <div className="mt-3 space-y-2">
-                {BLIND_OFFERS.map((offer, index) => (
-                  <div
-                    key={offer.bank}
-                    className={cn(
-                      'flex items-center justify-between gap-2 rounded-xl border px-3 py-2',
-                      index === 0
-                        ? 'border-emerald-400/35 bg-emerald-400/10'
-                        : 'border-white/10 bg-white/[0.04]',
-                    )}
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate text-[11.5px] font-extrabold text-white">{offer.short}</p>
-                      <p className="text-[9.5px] font-semibold text-slate-300">
-                        {offer.amount} · {offer.tag}
-                      </p>
-                    </div>
-                    <p className={cn('shrink-0 text-[15px] font-extrabold', index === 0 ? 'text-emerald-300' : 'text-slate-100')}>{offer.rate}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          {/* Live Animated SME-to-Loan Pipeline */}
+          <div className="mt-7">
+            <CreditPipelineAnimation
+              compact
+              readinessScore={88}
+              verifiedDocsCount={6}
+              eligibleLimitLabel="₹19.5 L"
+              chainCount={14}
+            />
           </div>
 
           {/* Trust bullets */}
@@ -390,17 +337,22 @@ export function AuthScreen() {
       <section className="flex items-center justify-center px-4 py-8 sm:px-8 lg:px-10 lg:py-10">
         <div className="w-full max-w-[540px]">
           <div className="rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-card sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-emerald-700">Secure workspace access</p>
+                <p className="font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] text-violet-700">
+                  Secure workspace access · India Live / Global Test
+                </p>
                 <h2 className="mt-1 text-[22px] font-extrabold tracking-tight text-[#0F172A]">
                   {mode === 'signin' ? 'Sign in to your workspace' : 'Create your workspace account'}
                 </h2>
               </div>
-              <Badge tone="emerald">
-                <Lock className="h-3 w-3" aria-hidden="true" />
-                Email + Password
-              </Badge>
+              <div className="flex items-center gap-1.5">
+                <Badge tone="emerald">
+                  <Lock className="h-3 w-3" aria-hidden="true" />
+                  RLS Auth
+                </Badge>
+                <ThemeToggle showLabel className="h-8 px-2.5 text-[10.5px]" />
+              </div>
             </div>
 
             {/* Mode switcher */}
@@ -590,8 +542,18 @@ export function AuthScreen() {
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-[11.5px] font-bold text-slate-700">
-                      {option.credentialLabel} <span className="text-red-500">*</span>
+                    <span className="mb-1 flex items-center justify-between gap-2 text-[11.5px] font-bold text-slate-700">
+                      <span>
+                        {option.credentialLabel} <span className="text-red-500">*</span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setCredentialId(option.credentialPlaceholder)}
+                        className="font-mono text-[9.5px] font-bold text-violet-700 hover:underline"
+                        title="Testing from outside India? Pre-fill a valid sample test ID"
+                      >
+                        Use sample ID
+                      </button>
                     </span>
                     <input
                       type="text"
@@ -601,6 +563,9 @@ export function AuthScreen() {
                       spellCheck={false}
                       className="field h-10 py-2 font-mono text-[12.5px] font-bold tracking-wide"
                     />
+                    <span className="mt-1 block text-[10px] leading-snug text-slate-500">
+                      India rails live; testers worldwide can click &ldquo;Use sample ID&rdquo;.
+                    </span>
                   </label>
                   <label className="block sm:col-span-2">
                     <span className="mb-1 block text-[11.5px] font-bold text-slate-700">

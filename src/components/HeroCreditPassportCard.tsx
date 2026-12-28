@@ -112,6 +112,33 @@ function AnimatedReadinessGauge({ score, band, grade }: { score: number; band: s
   );
 }
 
+function AnimatedLakhsDisplay({ value }: { value: number }) {
+  const reducedMotion = usePrefersReducedMotion();
+  const [display, setDisplay] = useState(value);
+
+  useEffect(() => {
+    const target = Number.isFinite(value) ? Math.max(0, value) : 0;
+    if (reducedMotion) {
+      setDisplay(target);
+      return undefined;
+    }
+    let frame = 0;
+    let start: number | null = null;
+    const duration = 950;
+    const tick = (timestamp: number) => {
+      if (start === null) start = timestamp;
+      const t = Math.min(1, (timestamp - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(target * eased);
+      if (t < 1) frame = window.requestAnimationFrame(tick);
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [value, reducedMotion]);
+
+  return <>{formatLakhs(display)}</>;
+}
+
 export function HeroCreditPassportCard({
   profile,
   analytics,
@@ -213,8 +240,10 @@ export function HeroCreditPassportCard({
   }, [profile, metrics.gstTurnover, metrics.gstr1Turnover, chainCount]);
 
   return (
-    <section className="passport-metal relative isolate overflow-hidden rounded-3xl border border-emerald-400/20 p-5 text-white shadow-passport sm:p-7">
-      <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+    <section className="passport-metal relative isolate overflow-hidden rounded-3xl border border-violet-400/25 p-5 text-white shadow-passport sm:p-7">
+      <div className="hero-grid pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
+      <div className="animate-scanBeam pointer-events-none absolute inset-y-0 w-24 bg-gradient-to-r from-transparent via-violet-300/[0.07] to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-violet-500/20 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-28 left-1/4 h-64 w-64 rounded-full bg-teal-300/10 blur-3xl" aria-hidden="true" />
 
@@ -222,9 +251,9 @@ export function HeroCreditPassportCard({
         {/* Business identity */}
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-emerald-200">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Business Credit Passport
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-300/30 bg-violet-400/15 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] text-violet-100">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+              BOM Protocol · Credit Passport
             </span>
             <span className="rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[10px] font-bold text-slate-200">
               {getFinancialYearLabel(now)}
@@ -333,7 +362,9 @@ export function HeroCreditPassportCard({
 
           <div className="w-full rounded-2xl border border-white/10 bg-white/[0.07] px-4 py-3.5 text-center backdrop-blur-sm">
             <p className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-emerald-200/90">Eligible Working Capital Limit</p>
-            <p className="mt-1 text-[28px] font-extrabold leading-none tracking-tight text-white tnum">{formatLakhs(eligibleWcLimit)}</p>
+            <p className="mt-1 text-[28px] font-extrabold leading-none tracking-tight text-white tnum">
+              <AnimatedLakhsDisplay value={eligibleWcLimit} />
+            </p>
             <p className="mt-1.5 text-[10.5px] font-semibold text-slate-300 tnum">
               ≈ ₹{formatNumberIN(eligibleWcLimit * 100000, 0)}
             </p>

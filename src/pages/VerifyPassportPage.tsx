@@ -18,6 +18,9 @@ import {
 } from '../lib/passport';
 import { verifyCreditPassportRpc } from '../lib/supabaseStore';
 import { formatDateTime, formatNumberIN, shortHash } from '../lib/format';
+import { BomMark } from '../components/BomMark';
+import { RegionStatusPill } from '../components/RegionStatusPill';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 function MetricCell({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
@@ -219,22 +222,24 @@ export function VerifyPassportPage() {
       <header className="border-b border-slate-200/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <a href="/" className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-navy-900 to-navy-950 shadow-sm">
-              <ShieldCheck className="h-5 w-5 text-emerald-400" aria-hidden="true" />
-            </span>
+            <BomMark size={40} />
             <span>
               <span className="block text-[15px] font-extrabold leading-tight tracking-tight text-navy-950">SME Credit Locker</span>
-              <span className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-slate-400">Zero-Trust Verification</span>
+              <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-violet-700">
+                BOM Protocol · Zero-Trust Verify
+              </span>
             </span>
           </a>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold text-emerald-700 ring-1 ring-inset ring-emerald-600/15">
+            <RegionStatusPill compact align="right" />
+            <span className="hidden items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold text-emerald-700 ring-1 ring-inset ring-emerald-600/15 sm:inline-flex">
               <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-              Public verification · no login required
+              No login required
             </span>
+            <ThemeToggle className="h-9 w-9" />
             <a
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-navy-900 shadow-sm transition hover:border-navy-300 hover:bg-slate-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[11px] font-bold text-navy-900 shadow-sm transition hover:border-navy-300 hover:bg-slate-50"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               SME Sign In

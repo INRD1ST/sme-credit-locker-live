@@ -44,6 +44,7 @@ import {
 } from '../lib/format';
 import type { PageId, RedFlag } from '../types';
 import { CashflowChart } from '../components/CashflowChart';
+import { CreditPipelineAnimation } from '../components/CreditPipelineAnimation';
 import { HeroCreditPassportCard } from '../components/HeroCreditPassportCard';
 import { SpeakToVaultBar } from '../components/SpeakToVault';
 import { Badge, Button, cn } from '../components/ui';
@@ -439,6 +440,14 @@ export function OverviewPage() {
         chainCount={chainCount}
         onSharePassport={() => navigate('credit-passport')}
         onStartAuction={() => navigate('loan-auction')}
+      />
+
+      {/* Live Animated SME-to-Loan Credit Flow connected to current vault metrics */}
+      <CreditPipelineAnimation
+        readinessScore={analytics.score.total}
+        verifiedDocsCount={verifiedDocs.length}
+        eligibleLimitLabel={formatLakhs(analytics.exposure.total)}
+        chainCount={chainCount}
       />
 
       {/* Next Best Actions strip — directly under the hero card */}

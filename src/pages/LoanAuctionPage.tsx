@@ -31,6 +31,7 @@ import {
   shortHash,
 } from '../lib/format';
 import type { LenderBid, LoanRfq } from '../types';
+import { LoanAuctionPulseVisual } from '../components/CreditPipelineAnimation';
 import { NpaShieldPanel } from '../components/NpaShieldPanel';
 import { Badge, Button, cn, type BadgeTone } from '../components/ui';
 
@@ -204,33 +205,37 @@ export function LoanAuctionPage() {
   return (
     <div className="space-y-5">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-[#173B66] p-5 text-white shadow-lift sm:p-6">
+      <section className="relative overflow-hidden rounded-3xl border border-violet-400/20 bg-gradient-to-br from-[#070B14] via-[#10182E] to-[#1A1335] p-5 text-white shadow-lift sm:p-6">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" aria-hidden="true" />
-        <div className="relative z-10 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-emerald-200">
-              <Gavel className="h-3.5 w-3.5" aria-hidden="true" />
-              Reverse Loan Auction · Blind Term-Sheet Bidding
-            </p>
-            <h2 className="mt-3 text-[23px] font-extrabold leading-tight tracking-tight sm:text-[27px]">
-              Make banks compete for {profile.shortName}&apos;s credit — without revealing who you are.
-            </h2>
-            <p className="mt-1.5 max-w-3xl text-[12.5px] leading-relaxed text-navy-100/90">
-              Publish a zero-PII anonymized credit teaser. Banks submit blind term sheets with ROI, processing fee, margin and sanction turnaround. Compare the
-              Effective All-In Year-1 Cost side-by-side and accept the winner — the full vault is unlocked for only that bank via a 30-day RLS consent.
-            </p>
+        <div className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl" aria-hidden="true" />
+        <div className="relative z-10">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-violet-300/25 bg-violet-400/10 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-[0.12em] text-violet-200">
+                <Gavel className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                BOM Protocol · Blind Term-Sheet Bidding
+              </p>
+              <h2 className="mt-3 text-[23px] font-extrabold leading-tight tracking-tight sm:text-[27px]">
+                Make banks compete for {profile.shortName}&apos;s credit — without revealing who you are.
+              </h2>
+              <p className="mt-1.5 max-w-3xl text-[12.5px] leading-relaxed text-slate-200/90">
+                Publish a zero-PII anonymized credit teaser. Banks submit blind term sheets with ROI, processing fee, margin and sanction turnaround. Compare the
+                Effective All-In Year-1 Cost side-by-side and accept the winner — the full vault is unlocked for only that bank via a 30-day RLS consent.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 xl:shrink-0">
+              <Badge tone="emerald" className="!bg-white/10 !text-white !ring-white/15">
+                <ShieldCheck className="h-3 w-3 text-emerald-300" aria-hidden="true" />
+                Zero-PII until award
+              </Badge>
+              <Badge tone="violet" className="!bg-violet-400/15 !text-violet-100 !ring-violet-300/25">
+                <Lock className="h-3 w-3" aria-hidden="true" />
+                RLS-enforced blind bids
+              </Badge>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 xl:shrink-0">
-            <Badge tone="emerald" className="!bg-white/10 !text-white !ring-white/15">
-              <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-              Zero-PII until award
-            </Badge>
-            <Badge tone="sky" className="!bg-white/10 !text-white !ring-white/15">
-              <Lock className="h-3 w-3" aria-hidden="true" />
-              RLS-enforced blind bids
-            </Badge>
-          </div>
+          <LoanAuctionPulseVisual />
         </div>
       </section>
 

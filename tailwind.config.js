@@ -13,6 +13,20 @@ export default {
         hairline: '#E2E8F0',
         ink: '#0F172A',
         muted: '#475569',
+        // BOM Protocol dark-lavender institutional accent ramp
+        bom: {
+          50: '#F5F3FF',
+          100: '#EDE9FE',
+          200: '#DDD6FE',
+          300: '#C4B5FD',
+          400: '#A78BFA',
+          500: '#8B5CF6',
+          600: '#7C3AED',
+          700: '#6D28D9',
+          800: '#5B21B6',
+          900: '#2E1065',
+          950: '#13112B',
+        },
         // Secondary label / hairline slate ramp aligned to the Sovereign Fintech tokens
         slate: {
           50: '#F8FAFC',
@@ -49,13 +63,14 @@ export default {
           teal: '#0F766E',
           indigo: '#4338CA',
           gold: '#B48A2C',
+          lavender: '#7C3AED',
         },
       },
       boxShadow: {
         card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -22px rgba(15, 23, 42, 0.18)',
         lift: '0 2px 4px rgba(15, 23, 42, 0.05), 0 22px 46px -24px rgba(15, 23, 42, 0.28)',
         modal: '0 24px 80px -24px rgba(8, 15, 30, 0.5)',
-        passport: '0 24px 60px -22px rgba(2, 44, 34, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
+        passport: '0 24px 60px -22px rgba(12, 10, 36, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
       },
       keyframes: {
         fadeIn: {
@@ -85,6 +100,18 @@ export default {
         gaugeSweep: {
           '0%': { strokeDashoffset: '999' },
         },
+        flowDash: {
+          '0%': { strokeDashoffset: '40' },
+          '100%': { strokeDashoffset: '0' },
+        },
+        scanBeam: {
+          '0%': { transform: 'translateX(-140%)' },
+          '100%': { transform: 'translateX(440%)' },
+        },
+        orbitSlow: {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
       },
       animation: {
         fadeIn: 'fadeIn 0.18s ease-out',
@@ -94,6 +121,9 @@ export default {
         pulseSoft: 'pulseSoft 1.8s ease-in-out infinite',
         floatIn: 'floatIn 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
         gaugeSweep: 'gaugeSweep 1.1s cubic-bezier(0.16, 1, 0.3, 1) both',
+        flowDash: 'flowDash 1.8s linear infinite',
+        scanBeam: 'scanBeam 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+        orbitSlow: 'orbitSlow 16s linear infinite',
       },
     },
   },

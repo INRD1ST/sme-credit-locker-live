@@ -36,6 +36,7 @@ import { evaluateInsurance, getInsuranceSummary } from '../lib/insurance';
 import { computeStockDP } from '../lib/stock';
 import { formatNumberIN, getConsentStatus, initials } from '../lib/format';
 import type { PageId } from '../types';
+import { BomMark } from './BomMark';
 import { cn } from './ui';
 
 interface NavItemDef {
@@ -296,7 +297,7 @@ export function Sidebar() {
       <aside
         aria-label="Primary navigation"
         className={cn(
-          'no-print fixed inset-y-0 left-0 z-50 flex h-screen w-[272px] shrink-0 flex-col overflow-hidden bg-gradient-to-b from-[#081321] via-[#0C1B2E] to-[#0F2536] text-white shadow-2xl transition-transform duration-300 ease-out md:sticky md:top-0 md:bottom-auto md:h-screen md:max-h-screen md:translate-x-0 md:overflow-y-auto',
+          'no-print fixed inset-y-0 left-0 z-50 flex h-screen w-[272px] shrink-0 flex-col overflow-hidden bg-gradient-to-b from-[#070B14] via-[#0B1120] to-[#121028] text-white shadow-2xl transition-transform duration-300 ease-out md:sticky md:top-0 md:bottom-auto md:h-screen md:max-h-screen md:translate-x-0 md:overflow-y-auto',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
@@ -323,12 +324,12 @@ export function Sidebar() {
             }
             className="flex items-center gap-3 text-left focus-visible:outline-none"
           >
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/35 bg-white/[0.07] shadow-inner">
-              <ShieldCheck className="h-5 w-5 text-emerald-400" aria-hidden="true" />
-            </span>
+            <BomMark size={40} />
             <span>
               <span className="block text-[15px] font-extrabold leading-tight tracking-tight text-white">SME Credit Locker</span>
-              <span className="mt-0.5 block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-navy-300">Business Credit Vault</span>
+              <span className="mt-0.5 block font-mono text-[9.5px] font-semibold uppercase tracking-[0.13em] text-violet-300">
+                BOM Protocol · Vault
+              </span>
             </span>
           </button>
           <button
@@ -505,14 +506,32 @@ export function Sidebar() {
             <p className="text-[10px] font-medium leading-relaxed text-navy-300/70">
               Production · Supabase Auth, PostgreSQL RLS &amp; private Storage · Tamper-proof audit chain.
             </p>
-            <a
-              href={BRAND_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] font-semibold tracking-wide text-navy-200/80 transition hover:text-emerald-200"
-            >
-              {BRAND_BYLINE}
-            </a>
+            <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10.5px] font-semibold tracking-wide">
+              <a
+                href={BRAND_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="text-violet-300 transition hover:text-emerald-200"
+              >
+                {BRAND_BYLINE}
+              </a>
+              <span className="text-white/20">·</span>
+              <a
+                href="https://bom.ae"
+                target="_blank"
+                rel="noreferrer"
+                className="text-slate-300/80 transition hover:text-white"
+              >
+                bom.ae
+              </a>
+              <span className="text-white/20">·</span>
+              <a
+                href="/verify"
+                className="text-emerald-300/90 transition hover:text-emerald-200"
+              >
+                /verify
+              </a>
+            </div>
           </div>
         </div>
       </aside>

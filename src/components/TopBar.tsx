@@ -21,6 +21,8 @@ import { initials, relativeTime } from '../lib/format';
 import type { AppNotification, PageId, ProfileId, Role } from '../types';
 import { AddBusinessModal } from './AddBusinessModal';
 import { AssignCaModal } from './AssignCaModal';
+import { RegionStatusPill } from './RegionStatusPill';
+import { ThemeToggle } from './ThemeToggle';
 import { cn } from './ui';
 
 const PAGE_META: Record<PageId, { title: string; subtitle: string }> = {
@@ -302,6 +304,10 @@ export function TopBar() {
                 Sign Out
               </button>
             </div>
+
+            {/* Regional coverage indicator + Light/Dark Theme Toggle */}
+            <RegionStatusPill compact align="right" className="hidden sm:inline-flex" />
+            <ThemeToggle />
 
             {/* Live Notification Bell */}
             <div className="relative" ref={bellRef}>

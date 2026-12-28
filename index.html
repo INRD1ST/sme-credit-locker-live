@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#059669" />
-    <meta name="application-name" content="SME Credit Locker" />
+    <meta name="theme-color" content="#0B0F19" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="application-name" content="SME Credit Locker · BOM Protocol" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,12 +13,29 @@
     <meta name="format-detection" content="telephone=no" />
     <meta
       name="description"
-      content="SME Credit Locker by BOM Protocol (sme.bom.ae) — AI-powered Business Credit Vault, Offline Collateral Locker, Stock & Drawing Power Builder, Single-Screen ₹10L+ BRE Pack, Account Aggregator Reconciler, Consent-Based Lender Data Room and CA/Tax Compliance Copilot for Indian SMEs."
+      content="SME Credit Locker by BOM Protocol (sme.bom.ae) — Institutional AI Business Credit Vault, Client-Side SHA-256 Proof Locker, Stock & Drawing Power Builder, Single-Screen ₹10L+ BRE Pack, Consent-Based Reverse Loan Auction and CA/Tax Copilot. Live for India · Open for Global Testing."
     />
     <meta name="author" content="BOM Protocol · sme.bom.ae" />
+
+    <!-- OpenGraph / X Preview Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sme.bom.ae/" />
+    <meta property="og:title" content="SME Credit Locker by BOM Protocol — Verifiable Credit Vault & Reverse Loan Auction" />
+    <meta
+      property="og:description"
+      content="Build one SHA-256 verified business credit vault, share an anonymized Credit Passport, and let banks bid blind for your loan. India Live · Global Test Mode."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SME Credit Locker · BOM Protocol" />
+    <meta
+      name="twitter:description"
+      content="Institutional SME Credit Vault, BRE Underwriting Pack & Blind Reverse Loan Auctions — powered by BOM Protocol."
+    />
+
     <title>SME Credit Locker by BOM Protocol — Credit Vault, BRE Pack &amp; AI Underwriting</title>
+    <link rel="canonical" href="https://sme.bom.ae/" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,25 +43,42 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      /* Apply saved theme before first paint (defaults cleanly to Institutional Light Mode). */
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('sme_credit_locker_theme_v1');
+          var mode = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = mode;
+          document.documentElement.style.colorScheme = mode;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script>
-      /* Boot fallback: never leave a blank white page if the module script fails to load or throws before React renders. */
+      /* Boot fallback: never leave a blank page if the module script fails to load or throws before React renders. */
       (function () {
         function showBootError(detail) {
           var root = document.getElementById('root');
           if (!root || root.childNodes.length > 0) return;
           var safe = detail ? String(detail).replace(/[<>&"]/g, '') : 'Check the browser console and Network tab, then redeploy the latest build.';
           root.innerHTML =
-            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#081321;padding:24px;font-family:system-ui,-apple-system,Segoe UI,sans-serif">' +
-            '<div style="max-width:560px;background:#ffffff;color:#0F172A;border-radius:20px;padding:28px;text-align:center;box-shadow:0 24px 80px -24px rgba(8,15,30,.5)">' +
-            '<h1 style="margin:0 0 8px;font-size:20px;font-weight:800">SME Credit Locker could not start</h1>' +
-            '<p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#475569">The application script did not finish loading. This is usually a deployment configuration or network issue.</p>' +
-            '<p style="margin:0;font-size:11px;line-height:1.6;color:#64748b;word-break:break-word">' +
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#1c1438 0%,#070b14 62%);padding:24px;font-family:Manrope,system-ui,-apple-system,Segoe UI,sans-serif">' +
+            '<div style="max-width:520px;width:100%;background:#0f1626;color:#f8fafc;border:1px solid rgba(167,139,250,0.28);border-radius:20px;padding:28px;box-shadow:0 24px 80px -24px rgba(0,0,0,0.7)">' +
+            '<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">' +
+            '<span style="width:9px;height:9px;border-radius:999px;background:#7c3aed;box-shadow:0 0 12px #7c3aed"></span>' +
+            '<span style="font-family:IBM Plex Mono,monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:#c4b5fd">BOM PROTOCOL // SME CREDIT LOCKER</span>' +
+            '</div>' +
+            '<h1 style="margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-0.02em">SME Credit Locker could not start</h1>' +
+            '<p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#94a3b8">The application script did not finish loading. This is usually a deployment configuration or network issue.</p>' +
+            '<p style="margin:0;padding:10px 12px;border-radius:10px;background:#070b14;border:1px solid rgba(148,163,184,0.18);font-family:IBM Plex Mono,monospace;font-size:11px;line-height:1.6;color:#cbd5e1;word-break:break-word">' +
             safe +
             '</p>' +
-            '<button onclick="location.reload()" style="margin-top:16px;background:#059669;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:700;font-size:13px;cursor:pointer">Reload</button>' +
+            '<button onclick="location.reload()" style="margin-top:16px;width:100%;background:linear-gradient(90deg,#7c3aed,#059669);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:13px;cursor:pointer">Reload Vault</button>' +
             '</div></div>';
         }
         window.addEventListener('error', function (event) {

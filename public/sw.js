@@ -1,5 +1,5 @@
 /* SME Credit Locker — lightweight installable-PWA service worker (network-first, offline shell fallback) */
-const CACHE_NAME = 'sme-credit-locker-v1';
+const CACHE_NAME = 'sme-credit-locker-v2';
 const CORE_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {

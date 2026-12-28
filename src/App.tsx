@@ -116,9 +116,13 @@ function AppShell() {
         <footer className="no-print mx-auto flex w-full max-w-[1500px] flex-col gap-1.5 px-4 pb-24 pt-2 text-[10.5px] font-medium text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:pb-8 lg:px-8">
           <span>SME Credit Locker · Business Credit Vault, Offline Collateral, Stock &amp; DP, Cash Bridge, Consent Data Room &amp; CA Copilot</span>
           <span>
-            Supabase Auth · PostgreSQL RLS · Private Storage · Tamper-proof audit chain ·{' '}
-            <a href={BRAND_URL} target="_blank" rel="noreferrer" className="font-semibold text-slate-500 hover:text-navy-800 hover:underline">
+            India Live · Global Test Mode · Supabase RLS · SHA-256 Mirror Chain ·{' '}
+            <a href={BRAND_URL} target="_blank" rel="noreferrer" className="font-semibold text-violet-700 hover:underline">
               {BRAND_BYLINE}
+            </a>{' '}
+            ·{' '}
+            <a href="https://bom.ae" target="_blank" rel="noreferrer" className="font-semibold text-slate-500 hover:text-navy-800 hover:underline">
+              bom.ae
             </a>
           </span>
         </footer>
